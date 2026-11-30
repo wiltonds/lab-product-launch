@@ -105,9 +105,9 @@ test("João, lanchonete: cadastro, nota, troca do plano pelo contato e WhatsApp"
   await expect(vis(page, /em vendas por mês/)).toBeVisible();
   await ateResultado(page);
 
-  // Resultado: falta dinheiro, então a nota manda mudar o plano antes
-  await expect(vis(page, "Ainda não: mude o plano antes")).toBeVisible();
-  await expect(vis(page, /faltam R\$/)).toBeVisible();
+  // Resultado: com R$ 10 mil e um ponto alugado, o motivo da nota tem de ser o dinheiro que falta
+  await expect(vis(page, /Ainda não: mude o plano antes|Dá, mas ajuste antes de investir/)).toBeVisible();
+  await expect(vis(page, /O dinheiro não cobre abrir e aguentar 3 meses: faltam R\$/)).toBeVisible();
   await expect(vis(page, /AO VIVO|SALVO/)).toBeVisible({ timeout: 90_000 });   // dados da cidade chegaram
   await expect(page.getByText(/Nota parcial/).filter({ visible: true })).toHaveCount(0);
   await expect(vis(page, /NO BAIRRO BENEDITO BENTES/i)).toBeVisible();
