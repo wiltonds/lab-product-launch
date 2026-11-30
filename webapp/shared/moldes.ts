@@ -119,7 +119,7 @@ export const FATOR_INICIANTE = 0.7;
  * Números de um negócio pequeno típico do tipo; a pessoa ajusta preço e movimento no cadastro.
  * O plano avisa que são "números de negócio parecido".
  */
-export function moldeGenerico(ideia: { id: string; tipo?: TipoMolde; unidade?: string; unidadePlural?: string; podeEmCasa?: boolean }): Molde {
+export function moldeGenerico(ideia: { id: string; tipo?: TipoMolde; unidade?: string; unidadePlural?: string; podeEmCasa?: boolean; numeros?: Partial<Pick<Molde, "ticket" | "vendasDia" | "capacidade" | "diasMes" | "custoVariavel" | "investimento" | "fixos">> }): Molde {
   const tipo = ideia.tipo ?? "agenda";
   const base = {
     agenda: { ticket: 60, vendasDia: 5, capacidade: 6, diasMes: 22, custoVariavel: 20, investimento: { casa: 2500, ponto: 12000 }, fixos: { casa: 250, ponto: 800 } },
@@ -127,6 +127,8 @@ export function moldeGenerico(ideia: { id: string; tipo?: TipoMolde; unidade?: s
     revenda: { ticket: 50, vendasDia: 12, capacidade: 25, diasMes: 26, custoVariavel: 60, investimento: { casa: 5000, ponto: 25000 }, fixos: { casa: 250, ponto: 1000 } },
     mensalidade: { ticket: 60, vendasDia: 5, capacidade: 6, diasMes: 22, custoVariavel: 20, investimento: { casa: 2500, ponto: 12000 }, fixos: { casa: 250, ponto: 800 } },
   }[tipo];
+  // A ideia curada pode trazer números próprios (o geladinho custa R$ 4, não os R$ 18 de um "faço e vendo" típico).
+  Object.assign(base, ideia.numeros ?? {});
   const un = ideia.unidade ?? (tipo === "agenda" ? "atendimento" : "venda");
   const unp = ideia.unidadePlural ?? (tipo === "agenda" ? "atendimentos" : "vendas");
   return {
