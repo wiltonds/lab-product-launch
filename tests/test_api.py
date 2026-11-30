@@ -144,6 +144,31 @@ def test_acentuar_bairros():
     assert main.acentuar(d, "Cj Joao Paulo") == "Conjunto João Paulo"
 
 
+def test_chave_bairro_junta_grafias():
+    import api.main as main
+    k = main.chave_bairro("Tabuleiro do Martins")
+    assert k == main.chave_bairro("TAB DOS MARTINS") == main.chave_bairro("Tab. dos Martins") == main.chave_bairro("tabuleiro dos martins")
+    assert main.chave_bairro("Cj Joao Paulo") == main.chave_bairro("Conjunto João Paulo")
+    assert main.chave_bairro("Centro") != main.chave_bairro("Poço")
+
+
+def test_bairros_sem_grafias_repetidas(cliente):
+    import pandas as pd
+    import api.main as main
+    d = main.dados()
+    cod = int(d["bairros_total"].index[0])
+    extra = pd.DataFrame({"bairro": ["Tab dos Martins", "Tabuleiro do Martins"], "empresas": [40, 400]}, index=[cod, cod])
+    original = d["bairros_total"]
+    junto = pd.concat([original.astype({"bairro": str}), extra])
+    d["bairros_total"] = junto.assign(bairro=junto["bairro"].astype("category")).sort_index(kind="stable")
+    try:
+        b = cliente.get("/v1/bairros", params={"municipio": str(cod).zfill(7), "busca": "tab"}).json()
+        tab = [x for x in b if "martins" in x["nome"].lower()]
+        assert len(tab) == 1 and tab[0]["empresas"] == 440   # uma linha só, com as empresas somadas
+    finally:
+        d["bairros_total"] = original
+
+
 def test_busca_de_ideias(cliente):
     r = cliente.get("/v1/ideias", params={"busca": "geladinho"}).json()
     assert r and r[0]["id"] == "acai" and r[0]["curado"]
