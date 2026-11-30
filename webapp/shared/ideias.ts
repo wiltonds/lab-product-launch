@@ -14,6 +14,8 @@ export type IdeiaEscolhida = {
   curado: boolean;
   textoDigitado?: string;  // o que a pessoa escreveu (vira curadoria: ideias que mais pedem e ainda não temos)
   semDados?: boolean;      // "usar minha ideia assim mesmo": sem dados de mercado, só as contas
+  /** Números de partida próprios da ideia (ex.: geladinho custa R$ 4, não R$ 18). Sem isso, vale o genérico do tipo. */
+  numeros?: Partial<Pick<import("./moldes").Molde, "ticket" | "vendasDia" | "capacidade" | "diasMes" | "custoVariavel" | "investimento" | "fixos">>;
 };
 
 /** Busca na API: primeiro ideias curadas (com sinônimos), depois a lista oficial de atividades da Receita. */

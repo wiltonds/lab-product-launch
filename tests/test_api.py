@@ -171,7 +171,9 @@ def test_bairros_sem_grafias_repetidas(cliente):
 
 def test_busca_de_ideias(cliente):
     r = cliente.get("/v1/ideias", params={"busca": "geladinho"}).json()
-    assert r and r[0]["id"] == "acai" and r[0]["curado"]
+    assert r and r[0]["id"] == "geladinho" and r[0]["curado"] and r[0]["numeros"]["ticket"] == 4
+    r = cliente.get("/v1/ideias", params={"busca": "açaí no copo"}).json()
+    assert r[0]["id"] == "acai" and "numeros" not in r[0] and "lanchonetes" in r[0]["plural"]
     r = cliente.get("/v1/ideias", params={"busca": "fazer unha"}).json()
     assert r[0]["id"] == "estetica"
     assert cliente.get("/v1/ideias", params={"busca": "de da do"}).json() == []

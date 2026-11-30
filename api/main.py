@@ -551,7 +551,8 @@ def _corpus(d: dict) -> list[tuple[dict, set[str], set[str]]]:
     """Ideias curadas e CNAEs oficiais, cada um com suas palavras (calculado uma vez)."""
     if "_corpus" not in d:
         itens = [({"id": i["id"], "nome": i["nome"], "plural": i["plural"], "cnaes": i["cnaes"], "tipo": i["tipo"],
-                   "unidade": i["unidade"], "unidadePlural": i["unidadePlural"], "podeEmCasa": i["podeEmCasa"], "curado": True},
+                   "unidade": i["unidade"], "unidadePlural": i["unidadePlural"], "podeEmCasa": i["podeEmCasa"], "curado": True,
+                   **({"numeros": i["numeros"]} if i.get("numeros") else {})},
                   set(_tokens(f"{i['nome']} {i['sinonimos']}")), set(_tokens(i["nome"]))) for i in IDEIAS]
         curados = {c for i in IDEIAS for c in i["cnaes"]}
         if d["cnaes"] is not None:
