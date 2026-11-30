@@ -9,7 +9,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useMunicipalInsights } from "@/hooks/use-municipal-insights";
 import { activityIcon, findActivity } from "@/shared/catalog";
 import { MISSIONS } from "@/shared/finance";
-import { alavancasIniciais, gerarPlano, num1 } from "@/shared/plano";
+import { activityIdOf, alavancasIniciais, gerarPlano, num1 } from "@/shared/plano";
 import { computeIndice } from "@/shared/indice";
 import { formatMoney } from "@/shared/format";
 import { registrarEvento } from "@/shared/leads";
@@ -66,7 +66,7 @@ export default function HomeScreen() {
   const { data } = useAppData();
   const { user } = useAuth();
   const activity = findActivity(data.idea.activity);
-  const insights = useMunicipalInsights(data.idea.outsideState ? "" : data.idea.municipalityCode, activity?.id ?? "", data.idea.neighborhood ?? "");
+  const insights = useMunicipalInsights(data.idea.outsideState ? "" : data.idea.municipalityCode, activityIdOf(data) ?? "", data.idea.neighborhood ?? ""); // mesma ideia do plano (ramo fixo ou ideia escrita)
   useEffect(() => { if (data.idea.activity) void registrarEvento("resultado", { atividade: data.idea.activity, municipioCodigo: data.idea.municipalityCode }); }, [data.idea.activity, data.idea.municipalityCode]);
   if (!data.idea.activity) return <Welcome />;
 

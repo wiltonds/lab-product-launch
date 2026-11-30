@@ -162,6 +162,25 @@ ABREVIACOES = {
 }
 
 
+# Palavras que a Receita grava às vezes sim, às vezes não ("Tabuleiro do Martins" x "Tab dos Martins").
+LIGACOES = {"DO", "DOS", "DA", "DAS", "DE", "E"}
+
+# Bairros de Maceió esvaziados pelo afundamento do solo (mineração da Braskem): ter poucas empresas ali
+# não é oportunidade, então não entram nas sugestões de "bairros com menos concorrência".
+AREA_DE_RISCO = {"2704302": {"PINHEIRO", "MUTANGE", "BEBEDOURO", "BOM PARTO"}}
+
+
+def chave_bairro(nome: str) -> str:
+    """Chave para juntar grafias do mesmo bairro: abreviações por extenso, sem acento e sem do/dos/da/das/de/e."""
+    palavras = []
+    for w in str(nome).split():
+        k = normalizar_nome(w.rstrip("."))
+        k = normalizar_nome(ABREVIACOES.get(k, k))
+        if k and k not in LIGACOES:
+            palavras.append(k)
+    return " ".join(palavras)
+
+
 def acentuar(d: dict, nome: str) -> str:
     """Devolve o nome do bairro por extenso e com acentos, palavra a palavra (a Receita grava abreviado e sem acento)."""
     mapa = d.get("acentos") or {}
@@ -420,10 +439,16 @@ def oportunidades(d, ativ, mun) -> dict:
 
 
 def _bairros_da_cidade(d: dict, cod: str) -> pd.DataFrame | None:
+    """Empresas por bairro, juntando as grafias do mesmo bairro. Colunas: chave, bairro (a grafia mais usada), empresas."""
     t = d.get("bairros_total")
     if t is None or int(cod) not in t.index:
         return None
-    return t.loc[[int(cod)]].astype({"bairro": str})
+    t = t.loc[[int(cod)]].astype({"bairro": str}).reset_index(drop=True)
+    t["chave"] = t["bairro"].map(chave_bairro)
+    t = t[t["chave"] != ""]
+    nome = t.sort_values("empresas", ascending=False).drop_duplicates("chave").set_index("chave")["bairro"]
+    soma = t.groupby("chave")["empresas"].sum()
+    return pd.DataFrame({"chave": soma.index, "bairro": nome.reindex(soma.index).values, "empresas": soma.values})
 
 
 def bairro_sinal(d, ativ, mun, bairro: str) -> dict | None:
@@ -432,8 +457,8 @@ def bairro_sinal(d, ativ, mun, bairro: str) -> dict | None:
     tot = _bairros_da_cidade(d, mun["codigo"])
     if tot is None:
         return None
-    chave = normalizar_nome(bairro)
-    linha = tot[tot["bairro"].map(normalizar_nome) == chave]
+    chave = chave_bairro(bairro)
+    linha = tot[tot["chave"] == chave]
     if linha.empty:
         return None
     nome, empresas = linha.iloc[0]["bairro"], int(linha.iloc[0]["empresas"])
@@ -441,8 +466,9 @@ def bairro_sinal(d, ativ, mun, bairro: str) -> dict | None:
     r = d["bairros"]
     r = r.loc[[int(mun["codigo"])]] if r is not None and int(mun["codigo"]) in r.index else None
     ramo = r[r["cnae_principal"].isin(ativ["_cnaes"])].astype({"bairro": str}) if r is not None else None
-    por_bairro = ramo.groupby("bairro")["ativos"].sum() if ramo is not None else pd.Series(dtype=int)
-    aqui = int(por_bairro.get(nome, 0))
+    por_bairro = (ramo.assign(chave=ramo["bairro"].map(chave_bairro)).groupby("chave")["ativos"].sum()
+                  if ramo is not None else pd.Series(dtype=int))
+    aqui = int(por_bairro.get(chave, 0))
     base = {"id": "bairro", "title": f"No bairro {exibe}", "confidence": "OBSERVADO", "sampleSize": empresas, "source": _fonte(d, "cnpj")}
     if empresas < 30:
         return base | {"verdict": "neutro", "headline": f"{_num(aqui)} {ativ['plural']} no bairro",
@@ -450,9 +476,11 @@ def bairro_sinal(d, ativ, mun, bairro: str) -> dict | None:
     taxa = aqui / empresas * 100
     taxa_cid = float(por_bairro.sum()) / float(tot["empresas"].sum()) * 100 if len(tot) else 0
     v = "neutro" if taxa_cid == 0 else "favoravel" if taxa <= taxa_cid * 0.7 else "atencao" if taxa >= taxa_cid * 1.4 else "neutro"
-    grandes = tot[tot["empresas"] >= 50].set_index("bairro")["empresas"]
+    risco = AREA_DE_RISCO.get(str(mun["codigo"]), set())
+    grandes = tot[(tot["empresas"] >= 50) & ~tot["chave"].isin(risco)].set_index("chave")["empresas"]
     dens = (por_bairro.reindex(grandes.index, fill_value=0) / grandes * 100).sort_values()
-    menos = [acentuar(d, b) for b in dens.index if b != nome][:3]
+    nomes = tot.set_index("chave")["bairro"]
+    menos = [acentuar(d, nomes[k]) for k in dens.index if k != chave][:3]
     detalhe = {"favoravel": "Menos concorrência no bairro do que no resto da cidade, para o tanto de comércio que ele tem.",
                "atencao": "Mais concorrência no bairro do que no resto da cidade, para o tanto de comércio que ele tem.",
                "neutro": "Concorrência no bairro parecida com a do resto da cidade."}[v]
@@ -582,8 +610,8 @@ def bairros(municipio: str = Query(..., min_length=7, max_length=7), busca: str 
         return []
     t = t.sort_values("empresas", ascending=False)
     if busca.strip():
-        q = normalizar_nome(busca)
-        t = t[t["bairro"].map(normalizar_nome).str.contains(q, regex=False)]
+        q = chave_bairro(busca)
+        t = t[t["chave"].str.contains(q, regex=False) | t["bairro"].map(normalizar_nome).str.contains(normalizar_nome(busca), regex=False)]
     return [{"nome": acentuar(d, r.bairro), "empresas": int(r.empresas)} for r in t.head(limite).itertuples()]
 
 
