@@ -66,6 +66,8 @@ export default function OnboardingScreen() {
   const [busca, setBusca] = useState("");
   const [achadas, setAchadas] = useState<(IdeiaEscolhida & { confianca: number })[]>([]);
   const [buscando, setBuscando] = useState(false);
+  const [buscaFalhou, setBuscaFalhou] = useState(false);
+  const [tentativa, setTentativa] = useState(0);
   const [precisaTipo, setPrecisaTipo] = useState<IdeiaEscolhida | null>(null);
 
   const first = (data.profile.name || name).trim().split(" ")[0];
@@ -76,12 +78,12 @@ export default function OnboardingScreen() {
   const setProfile = (patch: Partial<typeof data.profile>) => void update({ profile: { ...data.profile, ...patch } });
 
   useEffect(() => {
-    if (busca.trim().length < 3) { setAchadas([]); setBuscando(false); return; }
+    if (busca.trim().length < 3) { setAchadas([]); setBuscando(false); setBuscaFalhou(false); return; }
     const ctrl = new AbortController();
-    setBuscando(true);
-    const t = setTimeout(() => { void buscarIdeias(busca, ctrl.signal).then((r) => { if (!ctrl.signal.aborted) { setAchadas(r); setBuscando(false); } }); }, 350);
+    setBuscando(true); setBuscaFalhou(false);
+    const t = setTimeout(() => { void buscarIdeias(busca, ctrl.signal).then((r) => { if (!ctrl.signal.aborted) { setAchadas(r ?? []); setBuscaFalhou(r === null); setBuscando(false); } }); }, 350);
     return () => { clearTimeout(t); ctrl.abort(); };
-  }, [busca]);
+  }, [busca, tentativa]);
 
   const moldeAtual = () => moldeDaIdeia(data);
 
@@ -209,9 +211,13 @@ export default function OnboardingScreen() {
             <Body>Como funciona {precisaTipo.semDados ? "a sua ideia" : `"${precisaTipo.nome}"`}?</Body>
             {TIPOS.map((t) => <Choice key={t.tipo} label={t.titulo} detail={t.exemplo} selected={false} onPress={() => escolherIdeia(precisaTipo, t.tipo)} />)}
           </View> : <>
+            {buscando && busca.trim().length >= 3 ? <Text style={{ color: palette.faint, fontSize: 13 }}>Procurando nos dados oficiais… a primeira busca do dia pode levar até 30 segundos.</Text> : null}
+            {buscaFalhou && !buscando ? <Pressable accessibilityRole="button" onPress={() => setTentativa((n) => n + 1)} style={{ paddingVertical: 6 }}>
+              <Text style={{ color: palette.ink, fontSize: 14 }}>A busca não respondeu a tempo. <Text style={{ color: palette.brandText, fontWeight: "700" }}>Tentar de novo</Text></Text>
+            </Pressable> : null}
             {achadas.map((i) => <Choice key={i.id} label={i.nome} detail={i.curado ? `Comparamos com ${i.plural} da sua cidade` : "Da lista oficial de atividades da Receita"} selected={false} onPress={() => escolherIdeia(i)} />)}
             {busca.trim().length >= 3 && !buscando ? <Pressable accessibilityRole="button" onPress={() => setPrecisaTipo({ id: "livre", nome: busca.trim().slice(0, 60).replace(/^./, (c) => c.toUpperCase()), plural: "negócios como o seu", cnaes: [], curado: false, semDados: true })} style={{ paddingVertical: 10 }}>
-              <Text style={{ color: palette.brand, fontWeight: "700", fontSize: 15 }}>{achadas.length ? "Nenhuma dessas? " : "Não encontramos. "}Usar "{busca.trim().slice(0, 40)}" assim mesmo</Text>
+              <Text style={{ color: palette.brand, fontWeight: "700", fontSize: 15 }}>{achadas.length ? "Nenhuma dessas? " : buscaFalhou ? "Ou " : "Nada parecido na nossa lista. "}Usar "{busca.trim().slice(0, 40)}" assim mesmo</Text>
               <Text style={{ color: palette.faint, fontSize: 13 }}>Você recebe as contas e o plano; os dados de mercado ficam para quando a gente mapear esse negócio.</Text>
             </Pressable> : null}
           </>}

@@ -575,13 +575,20 @@ def ideias(busca: str = Query(..., min_length=2, max_length=80), limite: int = Q
     df, n = d["_df"], len(itens)
     q = _tokens(busca)
     q = q + [_raiz(SINONIMOS_OFICIAIS[t]) for t in q if t in SINONIMOS_OFICIAIS]
-    peso = {t: math.log(n / df[t]) for t in q if t in df}            # palavra que ninguém usa não pesa
+    peso = {}
+    for t in q:
+        if t in df:
+            peso[t] = math.log(n / df[t])
+        elif len(t) >= 3:   # palavra incompleta, enquanto a pessoa digita ("sorve" → sorvete): conta pelo começo
+            c = sum(v for w, v in df.items() if w.startswith(t))
+            if c:
+                peso[t] = math.log(n / min(c, n)) or 0.1
     if not peso:
         return []
-    total = sum(peso.values())
+    total = sum(peso.values()) or 1.0
     res = []
     for item, ws, nome in itens:
-        p = sum(w * (1.0 if t in ws else 0.6 if len(t) >= 4 and any(x.startswith(t) for x in ws) else 0) for t, w in peso.items()) / total
+        p = sum(w * (1.0 if t in ws else 0.6 if len(t) >= 3 and any(x.startswith(t) for x in ws) else 0) for t, w in peso.items()) / total
         if p >= 0.45:
             no_nome = sum(w for t, w in peso.items() if t in nome) / total    # bônus: a palavra está no nome, não só nos sinônimos
             res.append((p, no_nome, item))

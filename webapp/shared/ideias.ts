@@ -18,18 +18,21 @@ export type IdeiaEscolhida = {
   numeros?: Partial<Pick<import("./moldes").Molde, "ticket" | "vendasDia" | "capacidade" | "diasMes" | "custoVariavel" | "investimento" | "fixos">>;
 };
 
-/** Busca na API: primeiro ideias curadas (com sinônimos), depois a lista oficial de atividades da Receita. */
-export async function buscarIdeias(texto: string, signal?: AbortSignal): Promise<(IdeiaEscolhida & { confianca: number })[]> {
+/**
+ * Busca na API: primeiro ideias curadas (com sinônimos), depois a lista oficial de atividades da Receita.
+ * Devolve null quando a API não respondeu (ex.: acordando no plano gratuito): não é o mesmo que "não achou".
+ */
+export async function buscarIdeias(texto: string, signal?: AbortSignal): Promise<(IdeiaEscolhida & { confianca: number })[] | null> {
   const base = insightsApiUrl();
   if (!base || texto.trim().length < 2) return [];
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 8000);
+  const t = setTimeout(() => ctrl.abort(), 25000);   // a API gratuita leva até ~30 s para acordar
   signal?.addEventListener("abort", () => ctrl.abort());
   try {
     const r = await fetch(`${base}/v1/ideias?busca=${encodeURIComponent(texto.trim())}&limite=6`, { signal: ctrl.signal });
-    return r.ok ? await r.json() : [];
+    return r.ok ? await r.json() : null;
   } catch {
-    return [];
+    return signal?.aborted ? [] : null;
   } finally {
     clearTimeout(t);
   }
