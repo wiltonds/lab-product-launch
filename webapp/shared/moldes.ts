@@ -113,3 +113,37 @@ export function todosMoldes(): Molde[] {
 export const CUSTO_AJUDANTE = 2000;
 /** Quem nunca trabalhou no ramo começa com menos movimento (fração do movimento de partida). */
 export const FATOR_INICIANTE = 0.7;
+
+/**
+ * Molde genérico por tipo de negócio, para ideias que não têm molde próprio (ex.: "açaí no copo", "bicicletaria").
+ * Números de um negócio pequeno típico do tipo; a pessoa ajusta preço e movimento no cadastro.
+ * O plano avisa que são "números de negócio parecido".
+ */
+export function moldeGenerico(ideia: { id: string; tipo?: TipoMolde; unidade?: string; unidadePlural?: string; podeEmCasa?: boolean }): Molde {
+  const tipo = ideia.tipo ?? "agenda";
+  const base = {
+    agenda: { ticket: 60, vendasDia: 5, capacidade: 6, diasMes: 22, custoVariavel: 20, investimento: { casa: 2500, ponto: 12000 }, fixos: { casa: 250, ponto: 800 } },
+    unidade: { ticket: 18, vendasDia: 25, capacidade: 25, diasMes: 26, custoVariavel: 45, investimento: { casa: 4000, ponto: 18000 }, fixos: { casa: 400, ponto: 1200 } },
+    revenda: { ticket: 50, vendasDia: 12, capacidade: 25, diasMes: 26, custoVariavel: 60, investimento: { casa: 5000, ponto: 25000 }, fixos: { casa: 250, ponto: 1000 } },
+    mensalidade: { ticket: 60, vendasDia: 5, capacidade: 6, diasMes: 22, custoVariavel: 20, investimento: { casa: 2500, ponto: 12000 }, fixos: { casa: 250, ponto: 800 } },
+  }[tipo];
+  const un = ideia.unidade ?? (tipo === "agenda" ? "atendimento" : "venda");
+  const unp = ideia.unidadePlural ?? (tipo === "agenda" ? "atendimentos" : "vendas");
+  return {
+    id: ideia.id, tipo, unidade: un, unidadePlural: unp, ...base, podeEmCasa: ideia.podeEmCasa ?? tipo !== "revenda",
+    rampa: [0.4, 0.7, 1],
+    passos: tipo === "revenda"
+      ? ["Cotar com 3 fornecedores e calcular a margem de cada produto", "Abrir MEI e ver o alvará da prefeitura", "Vender para 20 conhecidos antes de comprar estoque grande", "Teste de 2 semanas: o que gira e o que encalha"]
+      : tipo === "unidade"
+        ? ["Calcular o custo de cada produto (ingredientes, embalagem)", "Abrir MEI e ver as regras da prefeitura", "Vender para 20 conhecidos por encomenda", "Teste de 2 semanas e ajuste do preço"]
+        : [`Definir o preço de cada ${un} olhando 3 concorrentes`, "Abrir MEI e montar o perfil no WhatsApp Business", `Fazer 5 ${unp} com desconto em troca de indicação`, "Teste de 2 semanas: meta de clientes por dia"],
+    canvas: {
+      clientes: "Moradores do bairro e indicações", proposta: "Atendimento próximo, preço justo e confiança",
+      canais: "WhatsApp, Instagram e indicação", relacionamento: "Contato direto e atendimento pós-venda",
+      recursos: tipo === "revenda" ? "Estoque e fornecedores" : "Habilidade da pessoa e ferramentas",
+      atividades: tipo === "revenda" ? "Comprar bem, expor e vender" : "Produzir ou atender e divulgar",
+      parcerias: "Fornecedores e negócios vizinhos",
+    },
+    calibrado: false,
+  };
+}

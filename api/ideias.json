@@ -1,0 +1,846 @@
+{
+ "versao": "2026-11-30",
+ "nota": "Ideias curadas: nome do dia a dia + sinônimos regionais → CNAEs que disputam o mesmo cliente + tipo de negócio. Códigos conferidos na lista oficial da Receita (cnaes.parquet).",
+ "ideias": [
+  {
+   "id": "lanchonete",
+   "nome": "Lanchonete",
+   "plural": "lanchonetes",
+   "sinonimos": "hamburgueria hamburguer lanche pastel pastelaria cachorro-quente hot dog tapioca salgado coxinha sanduiche crepe batata frita",
+   "cnaes": [
+    "5611203"
+   ],
+   "tipo": "unidade",
+   "unidade": "lanche",
+   "unidadePlural": "lanches",
+   "podeEmCasa": true
+  },
+  {
+   "id": "restaurante",
+   "nome": "Restaurante pequeno",
+   "plural": "restaurantes",
+   "sinonimos": "self-service comida caseira prato feito pf pizzaria pizza churrascaria comida regional",
+   "cnaes": [
+    "5611201"
+   ],
+   "tipo": "unidade",
+   "unidade": "refeição",
+   "unidadePlural": "refeições",
+   "podeEmCasa": false
+  },
+  {
+   "id": "marmitaria",
+   "nome": "Marmitaria",
+   "plural": "marmitarias",
+   "sinonimos": "marmita quentinha comida fit marmita fitness delivery de comida",
+   "cnaes": [
+    "5620104"
+   ],
+   "tipo": "unidade",
+   "unidade": "marmita",
+   "unidadePlural": "marmitas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "acai",
+   "nome": "Açaí e sorvete",
+   "plural": "açaiterias e sorveterias",
+   "sinonimos": "acai açaí sorvete sorveteria picolé geladinho dindin sacolé gelado",
+   "cnaes": [
+    "5611203",
+    "1053800"
+   ],
+   "tipo": "unidade",
+   "unidade": "copo",
+   "unidadePlural": "copos",
+   "podeEmCasa": true
+  },
+  {
+   "id": "bar",
+   "nome": "Bar e espetinho",
+   "plural": "bares",
+   "sinonimos": "bar boteco espetinho churrasquinho petiscos cerveja",
+   "cnaes": [
+    "5611204",
+    "5611205"
+   ],
+   "tipo": "unidade",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "ambulante",
+   "nome": "Comida de rua (food truck, carrinho)",
+   "plural": "ambulantes de alimentação",
+   "sinonimos": "food truck carrinho barraca ambulante pipoca milho espetinho na rua",
+   "cnaes": [
+    "5612100"
+   ],
+   "tipo": "unidade",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "doces",
+   "nome": "Bolos, doces e salgados por encomenda",
+   "plural": "confeitarias",
+   "sinonimos": "bolo bolos doce doces brigadeiro confeitaria bolo de pote salgados para festa torta cupcake doceira boleira confeiteira bolo caseiro",
+   "cnaes": [
+    "1091102"
+   ],
+   "tipo": "unidade",
+   "unidade": "encomenda",
+   "unidadePlural": "encomendas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "padaria",
+   "nome": "Padaria",
+   "plural": "padarias",
+   "sinonimos": "padaria pão panificadora",
+   "cnaes": [
+    "1091102",
+    "4721102"
+   ],
+   "tipo": "unidade",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "buffet",
+   "nome": "Buffet e festas",
+   "plural": "bufês",
+   "sinonimos": "buffet bufe festa infantil eventos recepção salgadinhos para festa",
+   "cnaes": [
+    "5620102"
+   ],
+   "tipo": "unidade",
+   "unidade": "festa",
+   "unidadePlural": "festas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "cafeteria",
+   "nome": "Cafeteria e sucos",
+   "plural": "cafeterias",
+   "sinonimos": "cafe café cafeteria suco sucos vitamina",
+   "cnaes": [
+    "5611203"
+   ],
+   "tipo": "unidade",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "mercadinho",
+   "nome": "Mercadinho",
+   "plural": "mercadinhos",
+   "sinonimos": "mercadinho mercearia minimercado bodega venda armazem",
+   "cnaes": [
+    "4712100"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "hortifruti",
+   "nome": "Hortifrúti e verdurão",
+   "plural": "hortifrútis",
+   "sinonimos": "hortifruti verdurao verduras frutas sacolao feira",
+   "cnaes": [
+    "4724500"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "acougue",
+   "nome": "Açougue",
+   "plural": "açougues",
+   "sinonimos": "acougue açougue carne carnes frango",
+   "cnaes": [
+    "4722901"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "bebidas",
+   "nome": "Depósito de bebidas",
+   "plural": "depósitos de bebidas",
+   "sinonimos": "deposito de bebidas distribuidora bebidas cerveja gelada agua mineral adega",
+   "cnaes": [
+    "4723700"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "gas",
+   "nome": "Revenda de gás",
+   "plural": "revendas de gás",
+   "sinonimos": "gas gás botijao botijão",
+   "cnaes": [
+    "4784900"
+   ],
+   "tipo": "revenda",
+   "unidade": "botijão",
+   "unidadePlural": "botijões",
+   "podeEmCasa": false
+  },
+  {
+   "id": "barbearia",
+   "nome": "Barbearia",
+   "plural": "barbearias",
+   "sinonimos": "barbearia barbeiro corte masculino barba",
+   "cnaes": [
+    "9602501"
+   ],
+   "tipo": "agenda",
+   "unidade": "corte",
+   "unidadePlural": "cortes",
+   "podeEmCasa": true
+  },
+  {
+   "id": "salao",
+   "nome": "Salão de beleza",
+   "plural": "salões de beleza",
+   "sinonimos": "salao salão cabeleireira cabelo escova progressiva tranças trancista",
+   "cnaes": [
+    "9602501"
+   ],
+   "tipo": "agenda",
+   "unidade": "atendimento",
+   "unidadePlural": "atendimentos",
+   "podeEmCasa": true
+  },
+  {
+   "id": "estetica",
+   "nome": "Manicure e estética",
+   "plural": "negócios de estética",
+   "sinonimos": "manicure unha unhas pedicure estetica estética sobrancelha design de sobrancelha cilios cílios depilação maquiagem limpeza de pele massagem",
+   "cnaes": [
+    "9602502"
+   ],
+   "tipo": "agenda",
+   "unidade": "atendimento",
+   "unidadePlural": "atendimentos",
+   "podeEmCasa": true
+  },
+  {
+   "id": "tatuagem",
+   "nome": "Tatuagem e piercing",
+   "plural": "estúdios de tatuagem",
+   "sinonimos": "tatuagem tattoo piercing",
+   "cnaes": [
+    "9609206"
+   ],
+   "tipo": "agenda",
+   "unidade": "sessão",
+   "unidadePlural": "sessões",
+   "podeEmCasa": true
+  },
+  {
+   "id": "academia",
+   "nome": "Academia e personal",
+   "plural": "academias",
+   "sinonimos": "academia personal trainer pilates crossfit funcional ginastica",
+   "cnaes": [
+    "9313100"
+   ],
+   "tipo": "agenda",
+   "unidade": "aluno",
+   "unidadePlural": "alunos",
+   "podeEmCasa": false
+  },
+  {
+   "id": "aulas",
+   "nome": "Aulas e reforço escolar",
+   "plural": "escolas e professores particulares",
+   "sinonimos": "aula aulas reforço escolar professor particular explicadora banca",
+   "cnaes": [
+    "8599699"
+   ],
+   "tipo": "agenda",
+   "unidade": "aula",
+   "unidadePlural": "aulas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "idiomas",
+   "nome": "Curso de idiomas",
+   "plural": "escolas de idiomas",
+   "sinonimos": "ingles inglês espanhol idiomas curso de lingua",
+   "cnaes": [
+    "8593700"
+   ],
+   "tipo": "agenda",
+   "unidade": "aula",
+   "unidadePlural": "aulas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "musica",
+   "nome": "Aulas de música",
+   "plural": "escolas de música",
+   "sinonimos": "musica música violão violao teclado canto bateria",
+   "cnaes": [
+    "8592903"
+   ],
+   "tipo": "agenda",
+   "unidade": "aula",
+   "unidadePlural": "aulas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "lavanderia",
+   "nome": "Lavanderia",
+   "plural": "lavanderias",
+   "sinonimos": "lavanderia lavar roupa passadeira passar roupa",
+   "cnaes": [
+    "9601701"
+   ],
+   "tipo": "unidade",
+   "unidade": "peça",
+   "unidadePlural": "peças",
+   "podeEmCasa": true
+  },
+  {
+   "id": "costura",
+   "nome": "Costura e ajustes",
+   "plural": "costureiras",
+   "sinonimos": "costura costureira ajustes conserto de roupa bainha alfaiate",
+   "cnaes": [
+    "1412602"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  },
+  {
+   "id": "limpeza",
+   "nome": "Limpeza e diarista",
+   "plural": "empresas de limpeza",
+   "sinonimos": "diarista faxina limpeza faxineira limpeza pos obra",
+   "cnaes": [
+    "8121400"
+   ],
+   "tipo": "agenda",
+   "unidade": "diária",
+   "unidadePlural": "diárias",
+   "podeEmCasa": true
+  },
+  {
+   "id": "jardinagem",
+   "nome": "Jardinagem",
+   "plural": "jardineiros",
+   "sinonimos": "jardinagem jardineiro paisagismo poda grama",
+   "cnaes": [
+    "8130300"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  },
+  {
+   "id": "eletricista",
+   "nome": "Eletricista",
+   "plural": "eletricistas",
+   "sinonimos": "eletricista instalação eletrica elétrica",
+   "cnaes": [
+    "4321500"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  },
+  {
+   "id": "encanador",
+   "nome": "Encanador",
+   "plural": "encanadores",
+   "sinonimos": "encanador bombeiro hidraulico hidráulica vazamento",
+   "cnaes": [
+    "4322301"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  },
+  {
+   "id": "pintor",
+   "nome": "Pintura de casas",
+   "plural": "pintores",
+   "sinonimos": "pintor pintura de parede pintura residencial",
+   "cnaes": [
+    "4330404"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  },
+  {
+   "id": "reformas",
+   "nome": "Pequenas reformas",
+   "plural": "pedreiros e reformas",
+   "sinonimos": "pedreiro reforma reformas obra alvenaria construção",
+   "cnaes": [
+    "4399103"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  },
+  {
+   "id": "montador",
+   "nome": "Montagem de móveis",
+   "plural": "montadores de móveis",
+   "sinonimos": "montador de moveis montagem de móveis",
+   "cnaes": [
+    "3329501"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  },
+  {
+   "id": "ar-condicionado",
+   "nome": "Ar-condicionado e refrigeração",
+   "plural": "técnicos de refrigeração",
+   "sinonimos": "ar condicionado ar-condicionado refrigeração geladeira",
+   "cnaes": [
+    "4322302"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  },
+  {
+   "id": "celular",
+   "nome": "Conserto de celular",
+   "plural": "assistências de celular",
+   "sinonimos": "conserto de celular assistencia tecnica celular troca de tela",
+   "cnaes": [
+    "9512600"
+   ],
+   "tipo": "agenda",
+   "unidade": "conserto",
+   "unidadePlural": "consertos",
+   "podeEmCasa": true
+  },
+  {
+   "id": "informatica",
+   "nome": "Conserto de computador",
+   "plural": "assistências de informática",
+   "sinonimos": "conserto de computador notebook informatica formatação",
+   "cnaes": [
+    "9511800"
+   ],
+   "tipo": "agenda",
+   "unidade": "conserto",
+   "unidadePlural": "consertos",
+   "podeEmCasa": true
+  },
+  {
+   "id": "eletrodomesticos",
+   "nome": "Conserto de eletrodomésticos",
+   "plural": "oficinas de eletrodomésticos",
+   "sinonimos": "conserto de maquina de lavar eletrodomestico fogão",
+   "cnaes": [
+    "9521500"
+   ],
+   "tipo": "agenda",
+   "unidade": "conserto",
+   "unidadePlural": "consertos",
+   "podeEmCasa": true
+  },
+  {
+   "id": "fotografia",
+   "nome": "Fotografia e filmagem",
+   "plural": "fotógrafos",
+   "sinonimos": "fotografo fotógrafo fotografia ensaio filmagem video",
+   "cnaes": [
+    "7420001"
+   ],
+   "tipo": "agenda",
+   "unidade": "ensaio",
+   "unidadePlural": "ensaios",
+   "podeEmCasa": true
+  },
+  {
+   "id": "eventos",
+   "nome": "Decoração e organização de festas",
+   "plural": "organizadores de eventos",
+   "sinonimos": "decoração de festa decoracao eventos cerimonial organização de festa",
+   "cnaes": [
+    "8230001"
+   ],
+   "tipo": "agenda",
+   "unidade": "festa",
+   "unidadePlural": "festas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "pet",
+   "nome": "Pet shop",
+   "plural": "pet shops",
+   "sinonimos": "pet shop ração racao petshop",
+   "cnaes": [
+    "4789004"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "banho-tosa",
+   "nome": "Banho e tosa",
+   "plural": "banho e tosa",
+   "sinonimos": "banho e tosa tosador tosa cachorro",
+   "cnaes": [
+    "9609208"
+   ],
+   "tipo": "agenda",
+   "unidade": "banho",
+   "unidadePlural": "banhos",
+   "podeEmCasa": true
+  },
+  {
+   "id": "documentos",
+   "nome": "Despachante e documentos",
+   "plural": "escritórios de documentos",
+   "sinonimos": "despachante documentos cpf rg imposto de renda serviços de escritorio",
+   "cnaes": [
+    "8219999"
+   ],
+   "tipo": "agenda",
+   "unidade": "atendimento",
+   "unidadePlural": "atendimentos",
+   "podeEmCasa": true
+  },
+  {
+   "id": "entregas",
+   "nome": "Entregas e motoboy",
+   "plural": "negócios de entrega",
+   "sinonimos": "entrega entregas motoboy delivery moto frete pequeno",
+   "cnaes": [
+    "5320202"
+   ],
+   "tipo": "agenda",
+   "unidade": "entrega",
+   "unidadePlural": "entregas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "fretes",
+   "nome": "Fretes e mudanças",
+   "plural": "transportadores",
+   "sinonimos": "frete fretes mudança carreto caminhão",
+   "cnaes": [
+    "4930201",
+    "4930204"
+   ],
+   "tipo": "agenda",
+   "unidade": "frete",
+   "unidadePlural": "fretes",
+   "podeEmCasa": true
+  },
+  {
+   "id": "oficina",
+   "nome": "Oficina mecânica",
+   "plural": "oficinas mecânicas",
+   "sinonimos": "oficina mecanica mecânico carro",
+   "cnaes": [
+    "4520001"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  },
+  {
+   "id": "oficina-moto",
+   "nome": "Oficina de moto",
+   "plural": "oficinas de moto",
+   "sinonimos": "oficina de moto mecanico de moto moto",
+   "cnaes": [
+    "4543900"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  },
+  {
+   "id": "servicos-auto",
+   "nome": "Lava-jato e serviços",
+   "plural": "lava-jatos",
+   "sinonimos": "lava jato lava-jato lavagem de carro estetica automotiva polimento",
+   "cnaes": [
+    "4520005"
+   ],
+   "tipo": "agenda",
+   "unidade": "lavagem",
+   "unidadePlural": "lavagens",
+   "podeEmCasa": false
+  },
+  {
+   "id": "borracharia",
+   "nome": "Borracharia",
+   "plural": "borracharias",
+   "sinonimos": "borracharia pneu",
+   "cnaes": [
+    "4520006"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": false
+  },
+  {
+   "id": "funilaria",
+   "nome": "Funilaria e pintura",
+   "plural": "funilarias",
+   "sinonimos": "funilaria lanternagem pintura automotiva",
+   "cnaes": [
+    "4520002"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": false
+  },
+  {
+   "id": "autopecas",
+   "nome": "Autopeças",
+   "plural": "lojas de autopeças",
+   "sinonimos": "autopecas autopeças peças de carro peças de moto",
+   "cnaes": [
+    "4530703"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "roupas",
+   "nome": "Loja de roupas",
+   "plural": "lojas de roupas",
+   "sinonimos": "loja de roupa roupas moda boutique moda feminina moda praia",
+   "cnaes": [
+    "4781400"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "brecho",
+   "nome": "Brechó",
+   "plural": "brechós",
+   "sinonimos": "brecho brechó roupa usada",
+   "cnaes": [
+    "4785799"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "calcados",
+   "nome": "Loja de calçados",
+   "plural": "lojas de calçados",
+   "sinonimos": "calçados calcados sapato sandalia tenis",
+   "cnaes": [
+    "4782201"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "cosmeticos",
+   "nome": "Cosméticos e perfumaria",
+   "plural": "lojas de cosméticos",
+   "sinonimos": "cosmeticos cosméticos perfume perfumaria maquiagem revenda",
+   "cnaes": [
+    "4772500"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "acessorios",
+   "nome": "Bijuterias, artesanato e presentes",
+   "plural": "lojas de presentes",
+   "sinonimos": "bijuteria bijuterias acessorios artesanato presente presentes lembrancinha",
+   "cnaes": [
+    "4789001"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "papelaria",
+   "nome": "Papelaria",
+   "plural": "papelarias",
+   "sinonimos": "papelaria material escolar xerox",
+   "cnaes": [
+    "4761003"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "armarinho",
+   "nome": "Armarinho e aviamentos",
+   "plural": "armarinhos",
+   "sinonimos": "armarinho aviamentos linha tecido",
+   "cnaes": [
+    "4755502"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "construcao",
+   "nome": "Material de construção",
+   "plural": "lojas de material de construção",
+   "sinonimos": "material de construção materiais de construção",
+   "cnaes": [
+    "4744099"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "celular-loja",
+   "nome": "Acessórios de celular",
+   "plural": "lojas de acessórios de celular",
+   "sinonimos": "capinha capa de celular acessorios de celular pelicula",
+   "cnaes": [
+    "4752100"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": true
+  },
+  {
+   "id": "variedades",
+   "nome": "Loja de variedades",
+   "plural": "lojas de variedades",
+   "sinonimos": "variedades utilidades 1,99 bazar",
+   "cnaes": [
+    "4713002"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "floricultura",
+   "nome": "Floricultura",
+   "plural": "floriculturas",
+   "sinonimos": "floricultura flores plantas",
+   "cnaes": [
+    "4789002"
+   ],
+   "tipo": "revenda",
+   "unidade": "venda",
+   "unidadePlural": "vendas",
+   "podeEmCasa": false
+  },
+  {
+   "id": "social-media",
+   "nome": "Social media e marketing",
+   "plural": "agências de marketing",
+   "sinonimos": "social media marketing digital gestão de redes sociais instagram",
+   "cnaes": [
+    "7311400",
+    "7319004",
+    "7319099"
+   ],
+   "tipo": "agenda",
+   "unidade": "cliente",
+   "unidadePlural": "clientes",
+   "podeEmCasa": true
+  },
+  {
+   "id": "design",
+   "nome": "Design gráfico",
+   "plural": "designers",
+   "sinonimos": "design grafico design gráfico logo identidade visual",
+   "cnaes": [
+    "7410201",
+    "7410299"
+   ],
+   "tipo": "agenda",
+   "unidade": "projeto",
+   "unidadePlural": "projetos",
+   "podeEmCasa": true
+  },
+  {
+   "id": "chaveiro",
+   "nome": "Chaveiro",
+   "plural": "chaveiros",
+   "sinonimos": "chaveiro chave copia de chave fechadura",
+   "cnaes": [
+    "9529102"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": false
+  },
+  {
+   "id": "bicicletaria",
+   "nome": "Bicicletaria",
+   "plural": "bicicletarias",
+   "sinonimos": "bicicleta bike oficina de bicicleta conserto de bicicleta",
+   "cnaes": [
+    "9529104",
+    "4763603"
+   ],
+   "tipo": "agenda",
+   "unidade": "serviço",
+   "unidadePlural": "serviços",
+   "podeEmCasa": true
+  }
+ ]
+}
