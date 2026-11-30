@@ -5,7 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Body, Button, Chip, Choice, Heading, OptionTile, Page, ProgressBar, Stepper, palette, numStyle } from "@/components/lab-ui";
 import { useAppData } from "@/hooks/use-app-data";
 import { BUSINESS_CATEGORIES } from "@/shared/catalog";
-import { moldeDe } from "@/shared/moldes";
+import { FATOR_INICIANTE, moldeDe } from "@/shared/moldes";
 import { formatMoney } from "@/shared/format";
 import { validateName } from "@/shared/validation";
 import { LogoInicio, useVoltar } from "@/components/top-bar";
@@ -171,7 +171,14 @@ export default function OnboardingScreen() {
       {step === 4 ? <>
         <Heading>Você já trabalhou com {data.idea.activity ? data.idea.activity.toLowerCase() : "esse tipo de negócio"}?</Heading>
         <Body>Experiência no ramo é um dos fatores que mais pesam na sobrevivência de um negócio novo.</Body>
-        <View style={{ gap: 10 }}>{EXPERIENCE.map((x) => <Choice key={x} label={x} selected={data.profile.experience === x} onPress={() => { setProfile({ experience: x }); advance(); }} />)}</View>
+        <View style={{ gap: 10 }}>{EXPERIENCE.map((x) => <Choice key={x} label={x} selected={data.profile.experience === x} onPress={() => {
+          // Quem nunca trabalhou no ramo começa com menos movimento que o número de partida do ramo.
+          const m = moldeDe(ACTIVITIES.find((y) => y.label === data.idea.activity)?.id);
+          const novato = x === EXPERIENCE[EXPERIENCE.length - 1];
+          if (m) void update({ profile: { ...data.profile, experience: x }, finance: { ...data.finance, customersPerDay: novato ? Math.max(1, Math.round(m.vendasDia * FATOR_INICIANTE)) : m.vendasDia }, plano: undefined });
+          else setProfile({ experience: x });
+          advance();
+        }} />)}</View>
       </> : null}
 
       {step === 5 && hoodCity ? <>

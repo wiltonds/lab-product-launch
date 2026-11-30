@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Body, Button, Card, Eyebrow, Heading, LinkButton, Page, Stepper, palette, numStyle } from "@/components/lab-ui";
 import { useAppData } from "@/hooks/use-app-data";
+import { CUSTO_AJUDANTE } from "@/shared/moldes";
 import { useMunicipalInsights } from "@/hooks/use-municipal-insights";
 import { TopBar } from "@/components/top-bar";
 import { LeadGate } from "@/components/lead-gate";
@@ -71,6 +72,7 @@ export default function PlanoScreen() {
         <Stepper label="Custo em cada venda" hint="material, insumo, peça" value={alav.custoVariavel} step={5} max={95} format={(v) => `${v}%`} onChange={set("custoVariavel")} />
         <Stepper label="Contas fixas do mês" hint="MEI, luz, água, internet" value={alav.fixos} step={50} format={brl} onChange={set("fixos")} />
         <Stepper label="Aluguel" hint="0 = em casa" value={alav.aluguel} step={100} format={brl} onChange={set("aluguel")} />
+        <Stepper label="Ajudantes" hint={`cerca de ${brl(CUSTO_AJUDANTE)}/mês cada`} value={alav.ajudantes ?? 0} step={1} max={10} format={(v) => String(v)} onChange={set("ajudantes")} />
         <Stepper label="Sua retirada" hint="quanto você quer tirar por mês" value={alav.retirada} step={100} format={brl} onChange={set("retirada")} />
         <Stepper label="Para abrir" hint="equipamento, curso, reforma" value={alav.investimento} step={500} format={brl} onChange={set("investimento")} />
         <LinkButton title="Voltar aos números de partida" onPress={() => setAlav(null)} />

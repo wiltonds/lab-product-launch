@@ -7,7 +7,7 @@
  */
 import type { AppData } from "./finance";
 import type { MunicipalInsights } from "./insights";
-import { moldeDe, type Molde } from "./moldes";
+import { CUSTO_AJUDANTE, moldeDe, type Molde } from "./moldes";
 
 /** O que a pessoa pode mexer no painel. */
 export type Alavancas = {
@@ -19,6 +19,7 @@ export type Alavancas = {
   aluguel: number;       // R$/mês (0 = em casa)
   retirada: number;      // salário da pessoa (R$/mês)
   investimento: number;  // para abrir (R$)
+  ajudantes?: number;    // pessoas além do dono (cada uma custa CUSTO_AJUDANTE/mês)
 };
 
 export type Mes = { mes: number; vendas: number; custoVariavel: number; fixos: number; sobra: number; retirada: number; resultado: number; caixa: number };
@@ -81,6 +82,8 @@ export function alavancasDePartida(data: AppData): Alavancas {
     aluguel: emCasa ? 0 : f.rent,
     retirada: f.ownerPay,
     investimento: m && f.initialInvestment === 30000 ? (emCasa ? m.investimento.casa : m.investimento.ponto) : f.initialInvestment, // 30 mil = padrão antigo
+    // Uma pessoa só dá conta de um tanto; acima disso, ajudante (custo que o plano antigo esquecia).
+    ajudantes: m ? Math.max(0, Math.ceil((respondeu ? f.customersPerDay : m.vendasDia) / m.capacidade) - 1) : f.employees ?? 0,
   };
 }
 
@@ -88,7 +91,7 @@ export function gerarPlano(data: AppData, insights: MunicipalInsights | null, al
   const m = moldeDe(activityIdOf(data));
   const a = alav ?? alavancasIniciais(data);
   const margem = a.preco * (1 - a.custoVariavel / 100);
-  const custoNegocio = a.fixos + a.aluguel;
+  const custoNegocio = a.fixos + a.aluguel + (a.ajudantes ?? 0) * CUSTO_AJUDANTE;
   const cheio = a.preco * a.vendasDia * a.diasMes;
   const rampa = m?.rampa ?? [0.4, 0.7, 1];
 
@@ -200,13 +203,22 @@ function montarRiscos(data: AppData, insights: MunicipalInsights | null, a: Alav
   if (conc && conc.verdict !== "favoravel") riscos.push({ texto: `Concorrência: ${conc.headline}.`, fonte: conc.source });
   const sob = insights?.signals.find((s) => s.id === "sobrevivencia");
   if (sob && sob.verdict === "risco") riscos.push({ texto: `Sobrevivência baixa no ramo: ${sob.headline}.`, fonte: sob.source });
+  // Abra de outro jeito: quando o dinheiro não cobre, a primeira saída é começar menor, com o número.
+  if (r.sobraDoDinheiro < 0 && a.aluguel > 0 && m?.podeEmCasa) {
+    const menor = m.investimento.casa + 3 * m.fixos.casa;
+    planoB.push({ texto: data.profile.investable >= menor
+      ? `Com ${brl(data.profile.investable)}, comece em casa ou por entrega: ${brl(menor)} para abrir e aguentar 3 meses. Alugue o ponto quando passar de ${num1(m.capacidade * 0.8)} ${un} por dia.`
+      : `Comece em casa ou por entrega (${brl(menor)} para abrir e aguentar 3 meses) e junte o que falta vendendo por encomenda.` });
+  } else if (r.sobraDoDinheiro < 0) {
+    planoB.push({ texto: `Comece menor: corte o investimento para caber no seu dinheiro e deixe 3 meses de contas guardados antes de abrir.` });
+  }
   const meta = Math.max(1, Math.round(a.vendasDia * 0.5));
   planoB.push({ texto: `Teste de 2 semanas: se vier menos de ${meta} ${un} por dia, mude uma coisa só (preço, público ou bairro) e teste de novo.` });
   const vizinhos = bairrosMenosDisputados(insights);
   if (a.aluguel === 0 && vizinhos.length) planoB.push({ texto: `Divulgue e atenda também nos bairros com menos concorrência: ${vizinhos.join(", ")}.` });
   if (a.aluguel > 0 && vizinhos.length) planoB.push({ texto: `Antes de assinar o aluguel, compare pontos nos bairros com menos concorrência: ${vizinhos.join(", ")}.` });
   if (a.aluguel > 0 && !vizinhos.length && insights?.opportunities?.cities?.length) planoB.push({ texto: `Se a cidade estiver disputada, compare com cidades do estado com menos concorrência: ${insights.opportunities.cities.slice(0, 2).map((c) => c.name).join(" ou ")}.` });
-  if (a.aluguel > 0 && m?.podeEmCasa) planoB.push({ texto: "Comece em casa ou a domicílio e só alugue o ponto quando a agenda lotar." });
+  if (a.aluguel > 0 && m?.podeEmCasa && r.sobraDoDinheiro >= 0) planoB.push({ texto: "Comece em casa ou a domicílio e só alugue o ponto quando a agenda lotar." });
   return { riscos, planoB };
 }
 

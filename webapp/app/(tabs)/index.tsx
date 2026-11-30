@@ -89,8 +89,6 @@ export default function HomeScreen() {
   const capitalOk = data.profile.investable >= capitalNeeded;
   const indice = computeIndice(data, insights.status === "ready" ? insights.data.marketScore ?? null : null, plano);
   const opp = insights.status === "ready" ? insights.data.opportunities : undefined;
-  const pending = MISSIONS.filter((m) => !data.completedMissions.includes(m.id));
-  const progress = Math.round((data.completedMissions.length / MISSIONS.length) * 100);
 
   return <View style={{ flex: 1, backgroundColor: palette.paper }}><ScrollView style={{ flex: 1 }}><Page>
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
@@ -217,16 +215,13 @@ export default function HomeScreen() {
       <Body size={13}>Menos negócios que o esperado pode ser espaço livre ou pouca procura. Vale visitar antes de decidir.</Body>
     </Card> : null}
 
-    {/* Próximos passos */}
+    {/* Próximos passos do ramo (do molde), não uma lista genérica que o app já fez pela pessoa. */}
     <Card>
-      <SectionTitle title="Próximos passos" subtitle={`${data.completedMissions.length} de ${MISSIONS.length} passos feitos`} right={<Text style={{ color: palette.brand, fontWeight: "800", fontSize: 18, ...numStyle }}>{progress}%</Text>} />
-      <ProgressBar value={progress} />
-      {pending.slice(0, 3).map((m, i) => <Pressable key={m.id} onPress={() => router.push("/(tabs)/missions")} style={{ flexDirection: "row", gap: 12, alignItems: "center", paddingVertical: 4 }}>
-        <View style={{ width: 28, height: 28, borderRadius: 14, borderWidth: 1.5, borderColor: i === 0 ? palette.brand : palette.line, alignItems: "center", justifyContent: "center" }}><Text style={{ color: i === 0 ? palette.brand : palette.faint, fontWeight: "800", fontSize: 13 }}>{MISSIONS.indexOf(m) + 1}</Text></View>
-        <Text style={{ color: palette.ink, fontSize: 15, flex: 1, fontWeight: i === 0 ? "700" : "500" }}>{m.title}</Text>
-        <Ionicons name="chevron-forward" size={16} color={palette.faint} />
-      </Pressable>)}
-      {pending.length === 0 ? <Body>Todos os passos feitos. Hora de conversar com um mentor.</Body> : null}
+      <SectionTitle title="Seus primeiros passos" subtitle={`O que fazer nas próximas semanas para ${plano.negocio.toLowerCase()}${plano.emCasa ? " em casa" : ""}.`} />
+      {(plano.passos.length ? plano.passos : MISSIONS.map((m) => m.title)).slice(0, 4).map((t, i) => <View key={i} style={{ flexDirection: "row", gap: 12, alignItems: "center", paddingVertical: 4 }}>
+        <View style={{ width: 28, height: 28, borderRadius: 14, borderWidth: 1.5, borderColor: i === 0 ? palette.brand : palette.line, alignItems: "center", justifyContent: "center" }}><Text style={{ color: i === 0 ? palette.brand : palette.faint, fontWeight: "800", fontSize: 13 }}>{i + 1}</Text></View>
+        <Text style={{ color: palette.ink, fontSize: 15, flex: 1, fontWeight: i === 0 ? "700" : "500" }}>{t}</Text>
+      </View>)}
       <View style={{ flexDirection: "row", gap: 10 }}>
         <View style={{ flex: 1 }}><Button title="Testar com clientes" secondary onPress={() => router.push("/sales-test")} /></View>
       </View>

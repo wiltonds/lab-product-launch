@@ -70,7 +70,7 @@ export default function PlanoPdfScreen() {
       </Secao>
 
       <Secao n={4} titulo="Plano operacional">
-        <P>{`${plano.emCasa ? "Atendimento em casa ou a domicílio" : "Atendimento em ponto comercial"}, ${a.diasMes} dias por mês, capacidade estimada de ${num1(a.vendasDia)} ${un} por dia com uma pessoa.`}</P>
+        <P>{`${plano.emCasa ? "Atendimento em casa ou a domicílio" : "Atendimento em ponto comercial"}, ${a.diasMes} dias por mês, ${num1(a.vendasDia)} ${un} por dia, ${(a.ajudantes ?? 0) > 0 ? `com ${a.ajudantes} ajudante${(a.ajudantes ?? 0) > 1 ? "s" : ""}` : "trabalhando sozinho(a)"}.`}</P>
         {plano.passos.map((p, i) => <P key={i}>{`${i + 1}. ${p}`}</P>)}
       </Secao>
 

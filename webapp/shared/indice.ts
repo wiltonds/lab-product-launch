@@ -72,7 +72,8 @@ export function computeIndice(data: AppData, market?: { market: number | null; s
   const pior = (Object.keys(valores) as PartId[])
     .filter((k) => valores[k] !== null)
     .sort((x, y) => pesos[y] * (100 - (valores[y] as number)) - pesos[x] * (100 - (valores[x] as number)))[0];
-  const { reason, action } = explicar(pior, b, data);
+  // Impedimentos vêm antes de tudo: sem dinheiro para abrir, ou sem renda e sem reserva, nada mais importa primeiro.
+  const { reason, action } = impedimento(data, plano) ?? explicar(pior, b, data);
   return {
     score, label: label(score), partial: valores.mercado === null || valores.sobrevivencia === null,
     parts: [
@@ -83,6 +84,20 @@ export function computeIndice(data: AppData, market?: { market: number | null; s
     ],
     reason, action,
   };
+}
+
+function impedimento(data: AppData, plano?: Plano | null): { reason: string; action: string } | null {
+  const falta = plano ? -plano.resumo.sobraDoDinheiro : 0;
+  if (plano && falta > 0) return {
+    // Mesmo texto do risco do plano, para não aparecer duas vezes com palavras diferentes.
+    reason: plano.riscos.find((x) => x.texto.includes("não cobre"))?.texto ?? `O dinheiro não cobre abrir e aguentar 3 meses: faltam ${"R$ " + Math.round(falta).toLocaleString("pt-BR")}.`,
+    action: plano.planoB[0]?.texto ?? "Comece menor: corte o investimento para caber no que você tem.",
+  };
+  if (data.profile.status === "Sem trabalho no momento" && data.profile.reserve <= 0) return {
+    reason: "Sem renda e sem reserva, qualquer mês fraco do negócio falta na mesa de casa.",
+    action: "Comece com o menor investimento possível e por encomenda, para ter renda já nas primeiras semanas.",
+  };
+  return null;
 }
 
 function explicar(parte: PartId, b: ReturnType<typeof bolso>, data: AppData): { reason: string; action: string } {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_APP_DATA, type AppData } from "../shared/finance";
 import { alavancasIniciais, gerarPlano } from "../shared/plano";
+import { computeIndice } from "../shared/indice";
 import type { MunicipalInsights } from "../shared/insights";
 
 function rita(): AppData {
@@ -66,5 +67,31 @@ describe("plano de negócio", () => {
     d.plano = { ...alavancasIniciais(d), preco: 50 };
     expect(alavancasIniciais(d).preco).toBe(50);
     expect(gerarPlano(d, null).alavancas.preco).toBe(50);
+  });
+
+  it("caso João: lanchonete com ponto, sem dinheiro nem reserva, nunca trabalhou", () => {
+    const d = structuredClone(DEFAULT_APP_DATA);
+    d.profile = { ...d.profile, name: "João", investable: 10000, reserve: 0, personalMonthly: 3000, experience: "Nunca trabalhei nisso", status: "Sem trabalho no momento" };
+    d.idea = { ...d.idea, activity: "Lanchonete", municipality: "Maceió", municipalityCode: "2704302", municipalityUf: "AL" };
+    d.finance = { ...d.finance, rent: 1000, operatingDays: 26, customersPerDay: 25, averageTicket: 22 };   // 35 × 0,7 do iniciante
+    const p = gerarPlano(d, null);
+    expect(p.alavancas.ajudantes).toBe(0);
+    // Sobra realista (antes: R$ 8.612/mês)
+    const provavel = p.cenarios.find((c) => c.id === "provavel")!;
+    expect(provavel.resultadoMes).toBeLessThan(4000);
+    // Faltando dinheiro, a primeira saída é começar menor, com número
+    expect(p.planoB[0].texto).toMatch(/comece em casa ou por entrega/);
+    expect(p.planoB[0].texto).toMatch(/R\$ 7\.350/);   // 6.000 + 3 × 450
+    // O maior risco é o dinheiro que falta, não o mercado disputado
+    const ind = computeIndice(d, { market: 20, survival: 60 }, p);
+    expect(ind.reason).toMatch(/não cobre/);
+  });
+
+  it("muito movimento para uma pessoa soma ajudante no custo", () => {
+    const d = rita();
+    d.idea.activity = "Lanchonete";
+    d.finance = { ...d.finance, rent: 1000, customersPerDay: 40, averageTicket: 22 };
+    const p = gerarPlano(d, null);
+    expect(p.alavancas.ajudantes).toBe(1);
   });
 });
