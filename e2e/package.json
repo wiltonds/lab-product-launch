@@ -1,0 +1,12 @@
+{
+  "name": "vinga-testes-de-tela",
+  "private": true,
+  "description": "Testes de tela do Vinga: abrem o site num celular simulado (Android e iPhone) e fazem a jornada como uma pessoa.",
+  "scripts": {
+    "test": "playwright test",
+    "relatorio": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.52.0"
+  }
+}
