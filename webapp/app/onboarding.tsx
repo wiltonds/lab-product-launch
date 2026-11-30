@@ -5,7 +5,9 @@ import { Ionicons } from "@expo/vector-icons";
 import { Body, Button, Chip, Choice, Heading, OptionTile, Page, ProgressBar, Stepper, palette, numStyle } from "@/components/lab-ui";
 import { useAppData } from "@/hooks/use-app-data";
 import { BUSINESS_CATEGORIES } from "@/shared/catalog";
-import { FATOR_INICIANTE, moldeDe } from "@/shared/moldes";
+import { FATOR_INICIANTE, moldeDe, moldeGenerico } from "@/shared/moldes";
+import { buscarIdeias, TIPOS, type IdeiaEscolhida } from "@/shared/ideias";
+import { moldeDaIdeia } from "@/shared/plano";
 import { formatMoney } from "@/shared/format";
 import { validateName } from "@/shared/validation";
 import { LogoInicio, useVoltar } from "@/components/top-bar";
@@ -60,6 +62,11 @@ export default function OnboardingScreen() {
   // Só marca a opção que a pessoa escolheu agora: nada vem pré-marcado (o padrão do app não é resposta dela).
   const [respondeu, setRespondeu] = useState<Set<string>>(new Set());
   const marcar = (k: string) => setRespondeu((r) => new Set(r).add(k));
+  // Ideia escrita pela pessoa: busca nas ideias curadas e na lista oficial da Receita.
+  const [busca, setBusca] = useState("");
+  const [achadas, setAchadas] = useState<(IdeiaEscolhida & { confianca: number })[]>([]);
+  const [buscando, setBuscando] = useState(false);
+  const [precisaTipo, setPrecisaTipo] = useState<IdeiaEscolhida | null>(null);
 
   const first = (data.profile.name || name).trim().split(" ")[0];
   const cities = useMemo(() => (ufPick || query.trim() ? searchCities(query, { uf: ufPick || undefined, limit: ufPick ? 12 : 8 }) : []), [query, ufPick]);
@@ -67,6 +74,29 @@ export default function OnboardingScreen() {
   const go = (n: number) => { setError(""); setStep(n); };
   const advance = () => setTimeout(() => go(step + 1), 200);
   const setProfile = (patch: Partial<typeof data.profile>) => void update({ profile: { ...data.profile, ...patch } });
+
+  useEffect(() => {
+    if (busca.trim().length < 3) { setAchadas([]); setBuscando(false); return; }
+    const ctrl = new AbortController();
+    setBuscando(true);
+    const t = setTimeout(() => { void buscarIdeias(busca, ctrl.signal).then((r) => { if (!ctrl.signal.aborted) { setAchadas(r); setBuscando(false); } }); }, 350);
+    return () => { clearTimeout(t); ctrl.abort(); };
+  }, [busca]);
+
+  const moldeAtual = () => moldeDaIdeia(data);
+
+  /** Escolhe a ideia digitada: aplica o molde do ramo (ou o genérico do tipo) e segue. */
+  const escolherIdeia = (i: IdeiaEscolhida, tipo?: IdeiaEscolhida["tipo"]) => {
+    const t = TIPOS.find((x) => x.tipo === (tipo ?? i.tipo));
+    const ideia: IdeiaEscolhida = { ...i, tipo: tipo ?? i.tipo, unidade: i.unidade ?? t?.unidade, unidadePlural: i.unidadePlural ?? t?.unidadePlural, textoDigitado: busca.trim().slice(0, 80) };
+    if (!ideia.tipo) { setPrecisaTipo(ideia); return; }
+    const m = moldeDe(ideia.id) ?? moldeGenerico(ideia);
+    const finance = { ...data.finance, averageTicket: m.ticket, customersPerDay: m.vendasDia, operatingDays: m.diasMes, variableCostPercent: m.custoVariavel, initialInvestment: m.investimento.ponto || m.investimento.casa };
+    void update({ idea: { ...data.idea, category: "", activity: ideia.nome, ideia }, finance, plano: undefined });
+    void registrarEvento("ideia_escolhida", { atividade: ideia.id.slice(0, 60), detalhe: ideia.textoDigitado });
+    setPrecisaTipo(null); setBusca(""); setAchadas([]);
+    advance();
+  };
 
   const saveName = () => {
     const e = validateName(name);
@@ -162,10 +192,30 @@ export default function OnboardingScreen() {
               // Números de partida do ramo (molde), não os mesmos para todo negócio.
               const m = moldeDe(a.id);
               const finance = m ? { ...data.finance, averageTicket: m.ticket, customersPerDay: m.vendasDia, operatingDays: m.diasMes, variableCostPercent: m.custoVariavel, initialInvestment: m.investimento.ponto || m.investimento.casa } : data.finance;
-              void update({ idea: { ...data.idea, category: a.category, activity: a.label }, finance, plano: undefined }); advance();
+              void update({ idea: { ...data.idea, category: a.category, activity: a.label, ideia: undefined }, finance, plano: undefined }); advance();
             }} />)}
         </View>
-        <Text style={{ color: palette.faint, fontSize: 13, textAlign: "center" }}>Mais tipos de negócio em breve.</Text>
+
+        {/* Não achou? A pessoa escreve a ideia do jeito dela e a gente liga aos dados oficiais. */}
+        <View style={{ gap: 8, marginTop: 6 }}>
+          <Text style={{ color: palette.ink, fontWeight: "800", fontSize: 15 }}>Não achou? Escreva sua ideia</Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: palette.white, borderRadius: 14, borderWidth: 1, borderColor: palette.line, paddingHorizontal: 12 }}>
+            <Ionicons name="search" size={18} color={palette.faint} />
+            <TextInput value={busca} onChangeText={(v) => { setBusca(v); setPrecisaTipo(null); }} placeholder="Ex.: açaí no copo, aula de violão, bicicletaria"
+              placeholderTextColor={palette.faint} style={{ flex: 1, minHeight: 48, fontSize: 16, color: palette.ink }} accessibilityLabel="Escreva sua ideia de negócio" />
+            {buscando ? <ActivityIndicator size="small" color={palette.brand} /> : null}
+          </View>
+          {precisaTipo ? <View style={{ gap: 8 }}>
+            <Body>Como funciona {precisaTipo.semDados ? "a sua ideia" : `"${precisaTipo.nome}"`}?</Body>
+            {TIPOS.map((t) => <Choice key={t.tipo} label={t.titulo} detail={t.exemplo} selected={false} onPress={() => escolherIdeia(precisaTipo, t.tipo)} />)}
+          </View> : <>
+            {achadas.map((i) => <Choice key={i.id} label={i.nome} detail={i.curado ? `Comparamos com ${i.plural} da sua cidade` : "Da lista oficial de atividades da Receita"} selected={false} onPress={() => escolherIdeia(i)} />)}
+            {busca.trim().length >= 3 && !buscando ? <Pressable accessibilityRole="button" onPress={() => setPrecisaTipo({ id: "livre", nome: busca.trim().slice(0, 60).replace(/^./, (c) => c.toUpperCase()), plural: "negócios como o seu", cnaes: [], curado: false, semDados: true })} style={{ paddingVertical: 10 }}>
+              <Text style={{ color: palette.brand, fontWeight: "700", fontSize: 15 }}>{achadas.length ? "Nenhuma dessas? " : "Não encontramos. "}Usar "{busca.trim().slice(0, 40)}" assim mesmo</Text>
+              <Text style={{ color: palette.faint, fontSize: 13 }}>Você recebe as contas e o plano; os dados de mercado ficam para quando a gente mapear esse negócio.</Text>
+            </Pressable> : null}
+          </>}
+        </View>
       </> : null}
 
       {step === 4 ? <>
@@ -173,7 +223,7 @@ export default function OnboardingScreen() {
         <Body>Experiência no ramo é um dos fatores que mais pesam na sobrevivência de um negócio novo.</Body>
         <View style={{ gap: 10 }}>{EXPERIENCE.map((x) => <Choice key={x} label={x} selected={data.profile.experience === x} onPress={() => {
           // Quem nunca trabalhou no ramo começa com menos movimento que o número de partida do ramo.
-          const m = moldeDe(ACTIVITIES.find((y) => y.label === data.idea.activity)?.id);
+          const m = moldeAtual();
           const novato = x === EXPERIENCE[EXPERIENCE.length - 1];
           if (m) void update({ profile: { ...data.profile, experience: x }, finance: { ...data.finance, customersPerDay: novato ? Math.max(1, Math.round(m.vendasDia * FATOR_INICIANTE)) : m.vendasDia }, plano: undefined });
           else setProfile({ experience: x });
@@ -250,10 +300,10 @@ export default function OnboardingScreen() {
       {step === 8 ? <>
         <Heading>E o aluguel do ponto?</Heading>
         <Body>Se ainda não sabe, escolha o mais próximo. Dá para mudar depois.</Body>
-        <View style={{ gap: 10 }}>{RENT.filter((o) => o.value > 0 || (moldeDe(ACTIVITIES.find((x) => x.label === data.idea.activity)?.id)?.podeEmCasa ?? true)).map((o) => <Choice key={o.label} label={o.label} selected={respondeu.has("rent") && data.finance.rent === o.value}
+        <View style={{ gap: 10 }}>{RENT.filter((o) => o.value > 0 || (moldeAtual()?.podeEmCasa ?? true)).map((o) => <Choice key={o.label} label={o.label} selected={respondeu.has("rent") && data.finance.rent === o.value}
           onPress={() => {
             marcar("rent");
-            const m = moldeDe(ACTIVITIES.find((x) => x.label === data.idea.activity)?.id);
+            const m = moldeAtual();
             const emCasa = o.value === 0 && (m?.podeEmCasa ?? true);
             const inv = m ? (emCasa ? m.investimento.casa : m.investimento.ponto) : data.finance.initialInvestment;
             void update({ finance: { ...data.finance, rent: o.value, initialInvestment: inv }, plano: undefined }); advance();

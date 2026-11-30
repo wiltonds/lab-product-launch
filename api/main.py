@@ -14,6 +14,8 @@ Sem data/publicado/, responde 503: a API nunca serve dados de demonstração com
 """
 from __future__ import annotations
 
+import math
+
 import json
 import os
 import sys
@@ -39,6 +41,10 @@ except Exception:  # noqa: BLE001
 
 PUB = Path(os.environ.get("LAB_PUBLICADO", RAIZ / "data" / "publicado"))
 ATIVIDADES = json.loads((Path(__file__).parent / "atividades.json").read_text(encoding="utf-8"))["atividades"]
+# Ideias curadas (nome do dia a dia + sinônimos → CNAEs). Superconjunto das ATIVIDADES do app.
+IDEIAS = json.loads((Path(__file__).parent / "ideias.json").read_text(encoding="utf-8"))["ideias"]
+PALAVRAS_VAZIAS = {"DE", "DO", "DA", "DOS", "DAS", "E", "NO", "NA", "NOS", "NAS", "COM", "PARA", "PRA", "MEU", "MINHA", "UM", "UMA",
+                   "ABRIR", "VENDER", "VENDA", "QUERO", "NEGOCIO", "EM", "A", "O", "AS", "OS", "CASA", "BAIRRO", "SERVICO", "SERVICOS"}
 VERSAO = "0.5.0"
 TABELAS = ("municipios", "ativos", "movimento", "sobrevivencia", "sobrevivencia_uf", "saturacao")
 # Só as colunas usadas: o plano gratuito do Render tem 512 MB de memória.
@@ -481,6 +487,79 @@ def atividades():
     return [{**a, "cnaes_oficiais": {c: desc.get(c) for c in a["cnaes"]}} for a in ATIVIDADES]
 
 
+def _resolver_atividade(d: dict, atividade: str) -> dict | None:
+    """Ramo do app, ideia curada ou um CNAE oficial escolhido pela pessoa ("cnae-5611203")."""
+    a = next((x for x in ATIVIDADES if x["id"] == atividade), None) or next((x for x in IDEIAS if x["id"] == atividade), None)
+    if a is not None:
+        return a
+    if atividade.startswith("cnae-") and d["cnaes"] is not None:
+        cod = atividade[5:]
+        desc = dict(zip(d["cnaes"]["codigo"], d["cnaes"]["descricao"]))
+        if len(cod) == 7 and cod.isdigit() and cod in desc:
+            return {"id": atividade, "nome": desc[cod], "plural": "negócios desse tipo", "cnaes": [cod], "validado": False,
+                    "aviso": "Atividade escolhida na lista oficial da Receita: confira se ela é mesmo a do seu negócio."}
+    return None
+
+
+def _raiz(t: str) -> str:
+    """Raiz simples (plural e gênero): BICICLETAS → BICICLET, FINANCEIRA → FINANCEIR. Igual dos dois lados da busca."""
+    if len(t) > 4 and t.endswith("S"):
+        t = t[:-1]
+    if len(t) > 5 and t[-1] in "AOE":
+        t = t[:-1]
+    return t
+
+
+def _tokens(texto: str) -> list[str]:
+    return [_raiz(t) for t in normalizar_nome(texto).replace("-", " ").replace(",", " ").split() if len(t) >= 2 and t not in PALAVRAS_VAZIAS]
+
+
+# Palavras do dia a dia → palavra que a lista oficial usa.
+SINONIMOS_OFICIAIS = {_raiz(_k): _o for _k, _o in {"CONSERTO": "REPARACAO", "CONSERTAR": "REPARACAO", "ARRUMAR": "REPARACAO", "LOJA": "COMERCIO",
+                      "AULA": "ENSINO", "CURSO": "ENSINO", "FABRICAR": "FABRICACAO"}.items()}
+
+
+def _corpus(d: dict) -> list[tuple[dict, set[str], set[str]]]:
+    """Ideias curadas e CNAEs oficiais, cada um com suas palavras (calculado uma vez)."""
+    if "_corpus" not in d:
+        itens = [({"id": i["id"], "nome": i["nome"], "plural": i["plural"], "cnaes": i["cnaes"], "tipo": i["tipo"],
+                   "unidade": i["unidade"], "unidadePlural": i["unidadePlural"], "podeEmCasa": i["podeEmCasa"], "curado": True},
+                  set(_tokens(f"{i['nome']} {i['sinonimos']}")), set(_tokens(i["nome"]))) for i in IDEIAS]
+        curados = {c for i in IDEIAS for c in i["cnaes"]}
+        if d["cnaes"] is not None:
+            itens += [({"id": f"cnae-{r.codigo}", "nome": r.descricao, "plural": "negócios desse tipo", "cnaes": [r.codigo], "curado": False},
+                       set(_tokens(r.descricao)), set(_tokens(r.descricao))) for r in d["cnaes"].itertuples() if r.codigo not in curados]
+        df: dict[str, int] = {}
+        for _, ws, _n in itens:
+            for w in ws:
+                df[w] = df.get(w, 0) + 1
+        d["_corpus"], d["_df"] = itens, df
+    return d["_corpus"]
+
+
+@app.get("/v1/ideias")
+def ideias(busca: str = Query(..., min_length=2, max_length=80), limite: int = Query(8, ge=1, le=20)):
+    """Busca a ideia da pessoa nas ideias curadas (com sinônimos) e na lista oficial de CNAEs.
+    Palavras raras pesam mais (IDF): em "conserto de bicicleta", "bicicleta" decide, não "conserto"."""
+    d = dados()
+    itens = _corpus(d)
+    df, n = d["_df"], len(itens)
+    q = _tokens(busca)
+    q = q + [_raiz(SINONIMOS_OFICIAIS[t]) for t in q if t in SINONIMOS_OFICIAIS]
+    peso = {t: math.log(n / df[t]) for t in q if t in df}            # palavra que ninguém usa não pesa
+    if not peso:
+        return []
+    total = sum(peso.values())
+    res = []
+    for item, ws, nome in itens:
+        p = sum(w * (1.0 if t in ws else 0.6 if len(t) >= 4 and any(x.startswith(t) for x in ws) else 0) for t, w in peso.items()) / total
+        if p >= 0.45:
+            no_nome = sum(w for t, w in peso.items() if t in nome) / total    # bônus: a palavra está no nome, não só nos sinônimos
+            res.append((p, no_nome, item))
+    res.sort(key=lambda x: -(x[0] + 0.2 * x[1] + (0.15 if x[2]["curado"] else 0)))
+    return [item | {"confianca": round(min(1.0, p), 2)} for p, _, item in res[:limite]]
+
+
 @app.get("/v1/municipios")
 def municipios(busca: str = Query(..., min_length=2, max_length=60), limite: int = Query(10, ge=1, le=30)):
     """Busca por nome em todo o Brasil; começa-com primeiro, depois contém; maiores cidades primeiro."""
@@ -520,7 +599,7 @@ LIMITACOES = [
 def insights(municipio: str = Query(..., min_length=7, max_length=7), atividade: str = Query(..., max_length=40),
              bairro: str = Query("", max_length=80)):
     d = dados()
-    ativ = next((a for a in ATIVIDADES if a["id"] == atividade), None)
+    ativ = _resolver_atividade(d, atividade)
     if ativ is None:
         raise HTTPException(404, "Atividade ainda não coberta.")
     ativ = ativ | {"_cnaes": [int(c) for c in ativ["cnaes"]]}

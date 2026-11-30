@@ -4,7 +4,7 @@ import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Body, Button, Card, Eyebrow, Heading, LinkButton, Page, Stepper, palette, numStyle } from "@/components/lab-ui";
 import { useAppData } from "@/hooks/use-app-data";
-import { CUSTO_AJUDANTE } from "@/shared/moldes";
+import { CUSTO_AJUDANTE, moldeDe } from "@/shared/moldes";
 import { useMunicipalInsights } from "@/hooks/use-municipal-insights";
 import { TopBar } from "@/components/top-bar";
 import { LeadGate } from "@/components/lead-gate";
@@ -123,7 +123,7 @@ export default function PlanoScreen() {
         {plano.passos.map((p, i) => <Linha key={i} rotulo={`${i + 1}. ${p}`} valor="" />)}
       </Card> : null}
 
-      <Body size={12}>Simulação com números de partida do ramo (a calibrar) e dados públicos da Receita Federal e do IBGE. Não é promessa de resultado.</Body>
+      <Body size={12}>{data.idea.ideia && data.idea.ideia.nome === data.idea.activity && !moldeDe(data.idea.ideia.id) ? "Simulação com números de um negócio parecido (ajuste preço e movimento acima)" : "Simulação com números de partida do ramo (a calibrar)"}{data.idea.ideia?.semDados && data.idea.ideia.nome === data.idea.activity ? ". Ainda sem dados de mercado para essa ideia" : " e dados públicos da Receita Federal e do IBGE"}. Não é promessa de resultado.</Body>
     </Page>
   </ScrollView></LeadGate>;
 }

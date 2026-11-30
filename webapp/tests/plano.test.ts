@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_APP_DATA, type AppData } from "../shared/finance";
-import { alavancasIniciais, gerarPlano } from "../shared/plano";
+import { activityIdOf, alavancasIniciais, gerarPlano } from "../shared/plano";
 import { computeIndice } from "../shared/indice";
 import type { MunicipalInsights } from "../shared/insights";
 
@@ -93,5 +93,24 @@ describe("plano de negócio", () => {
     d.finance = { ...d.finance, rent: 1000, customersPerDay: 40, averageTicket: 22 };
     const p = gerarPlano(d, null);
     expect(p.alavancas.ajudantes).toBe(1);
+  });
+
+  it("ideia escrita pela pessoa usa o molde do tipo de negócio e os CNAEs dela", () => {
+    const d = rita();
+    d.idea.activity = "Bicicletaria";
+    d.idea.ideia = { id: "bicicletaria", nome: "Bicicletaria", plural: "bicicletarias", cnaes: ["9529104"], tipo: "agenda", unidade: "serviço", unidadePlural: "serviços", podeEmCasa: true, curado: true };
+    expect(activityIdOf(d)).toBe("bicicletaria");          // a API devolve os dados de mercado desse conjunto de CNAEs
+    const p = gerarPlano(d, null);
+    expect(p.molde?.unidadePlural).toBe("serviços");
+    expect(p.alavancas.investimento).toBe(2500);           // em casa, molde genérico de quem atende
+    expect(p.passos.length).toBe(4);
+  });
+
+  it("ideia sem par nos dados: só as contas, sem pedir dados de mercado", () => {
+    const d = rita();
+    d.idea.activity = "Consultoria de casamento";
+    d.idea.ideia = { id: "livre", nome: "Consultoria de casamento", plural: "negócios como o seu", cnaes: [], tipo: "agenda", curado: false, semDados: true };
+    expect(activityIdOf(d)).toBeUndefined();
+    expect(gerarPlano(d, null).resumo.paraComecar).toBeGreaterThan(0);
   });
 });

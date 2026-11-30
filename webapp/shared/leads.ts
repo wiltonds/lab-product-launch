@@ -13,7 +13,7 @@ import { onlyDigits } from "./validation";
 const CHAVE_ORIGEM = "vinga:origem";
 const CHAVE_SESSAO = "vinga:sessao";
 
-export type Evento = "abriu" | "comecou" | "resultado" | "abriu_plano" | "pediu_pdf" | "lead" | "teste_clientes" | "chamou_whatsapp";
+export type Evento = "abriu" | "comecou" | "resultado" | "abriu_plano" | "pediu_pdf" | "lead" | "teste_clientes" | "chamou_whatsapp" | "ideia_escolhida";
 
 /** Limpa a origem vinda da URL: só letras, números e hífen, até 60 caracteres. */
 export function limparOrigem(bruta: string | null | undefined): string | null {
@@ -59,13 +59,13 @@ async function sessao(): Promise<string> {
 const enviados = new Set<string>();
 
 /** Registra um passo do funil, uma vez por visita. Nunca lança erro. */
-export async function registrarEvento(evento: Evento, extra?: { atividade?: string; municipioCodigo?: string }): Promise<void> {
+export async function registrarEvento(evento: Evento, extra?: { atividade?: string; municipioCodigo?: string; detalhe?: string }): Promise<void> {
   if (enviados.has(evento)) return;
   enviados.add(evento);
   const sb = supabase();
   if (!sb) return;
   try {
-    await sb.from("eventos").insert({ sessao: await sessao(), evento, origem: await origem(), atividade: extra?.atividade || null, municipio_codigo: extra?.municipioCodigo || null });
+    await sb.from("eventos").insert({ sessao: await sessao(), evento, origem: await origem(), atividade: extra?.atividade || null, municipio_codigo: extra?.municipioCodigo || null, ...(extra?.detalhe ? { detalhe: extra.detalhe.slice(0, 80) } : {}) });
   } catch { /* o funil é secundário: a pessoa segue normalmente */ }
 }
 

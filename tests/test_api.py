@@ -142,3 +142,16 @@ def test_acentuar_bairros():
     assert main.acentuar(d, "Primavera") == "Primavera"
     assert main.acentuar(d, "Tab dos Martins") == "Tabuleiro dos Martins"
     assert main.acentuar(d, "Cj Joao Paulo") == "Conjunto João Paulo"
+
+
+def test_busca_de_ideias(cliente):
+    r = cliente.get("/v1/ideias", params={"busca": "geladinho"}).json()
+    assert r and r[0]["id"] == "acai" and r[0]["curado"]
+    r = cliente.get("/v1/ideias", params={"busca": "fazer unha"}).json()
+    assert r[0]["id"] == "estetica"
+    assert cliente.get("/v1/ideias", params={"busca": "de da do"}).json() == []
+
+
+def test_insights_aceita_ideia_curada(cliente):
+    r = cliente.get("/v1/insights", params={"municipio": "3500003", "atividade": "acai"})
+    assert r.status_code in (200, 404)   # 404 só se a fixture não tiver o município

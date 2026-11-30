@@ -7,7 +7,7 @@
  */
 import type { AppData } from "./finance";
 import type { MunicipalInsights } from "./insights";
-import { CUSTO_AJUDANTE, moldeDe, type Molde } from "./moldes";
+import { CUSTO_AJUDANTE, moldeDe, moldeGenerico, type Molde } from "./moldes";
 
 /** O que a pessoa pode mexer no painel. */
 export type Alavancas = {
@@ -69,7 +69,7 @@ export function alavancasIniciais(data: AppData): Alavancas {
 
 /** Números de partida do ramo, ignorando ajustes do painel. */
 export function alavancasDePartida(data: AppData): Alavancas {
-  const m = moldeDe(activityIdOf(data));
+  const m = moldeDaIdeia(data);
   const f = data.finance;
   const emCasa = f.rent === 0 && (m?.podeEmCasa ?? true);
   const respondeu = f.averageTicket !== 45 || f.customersPerDay !== 12; // 45/12 são os padrões antigos, iguais para todo ramo
@@ -88,7 +88,7 @@ export function alavancasDePartida(data: AppData): Alavancas {
 }
 
 export function gerarPlano(data: AppData, insights: MunicipalInsights | null, alav?: Alavancas): Plano {
-  const m = moldeDe(activityIdOf(data));
+  const m = moldeDaIdeia(data);
   const a = alav ?? alavancasIniciais(data);
   const margem = a.preco * (1 - a.custoVariavel / 100);
   const custoNegocio = a.fixos + a.aluguel + (a.ajudantes ?? 0) * CUSTO_AJUDANTE;
@@ -222,7 +222,15 @@ function montarRiscos(data: AppData, insights: MunicipalInsights | null, a: Alav
   return { riscos, planoB };
 }
 
+/** Molde do ramo; para ideia escrita pela pessoa, o molde genérico do tipo de negócio dela. */
+export function moldeDaIdeia(data: AppData): Molde | null {
+  const id = activityIdOf(data);
+  return moldeDe(id) ?? (data.idea.ideia && data.idea.ideia.nome === data.idea.activity ? moldeGenerico(data.idea.ideia) : null);
+}
+
 export function activityIdOf(data: AppData): string | undefined {
+  const ideia = data.idea.ideia;
+  if (ideia && ideia.nome === data.idea.activity) return ideia.semDados ? undefined : ideia.id;
   const label = data.idea.activity;
   const map: Record<string, string> = { "Lanchonete": "lanchonete", "Restaurante pequeno": "restaurante", "Marmitaria": "marmitaria", "Barbearia": "barbearia", "Salão de beleza": "salao", "Manicure e estética": "estetica", "Oficina mecânica": "oficina", "Lava-jato e serviços": "servicos-auto" };
   return map[label];
