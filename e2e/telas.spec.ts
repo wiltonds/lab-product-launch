@@ -35,7 +35,7 @@ async function foto(page: Page, nome: string) {
   await test.info().attach(nome, { body: await page.screenshot({ fullPage: true }), contentType: "image/png" });
 }
 
-type Jornada = { negocio?: string; ideia?: { texto: string; opcao: string | RegExp; tipo?: string }; bairro?: string };
+type Jornada = { negocio?: string; ideia?: { texto: string; opcao: string | RegExp; tipo?: string; digitando?: { texto: string; ve: string } }; bairro?: string };
 
 /** Do "Olá" até a tela de vendas (passo 8). */
 async function ateVendas(page: Page, j: Jornada) {
@@ -60,6 +60,11 @@ async function ateVendas(page: Page, j: Jornada) {
   if (j.negocio) {
     await vis(page, j.negocio).click();
   } else if (j.ideia) {
+    if (j.ideia.digitando) {   // no meio da palavra a busca já sugere
+      await page.getByRole("textbox", { name: "Escreva sua ideia de negócio" }).fill(j.ideia.digitando.texto);
+      await expect(vis(page, j.ideia.digitando.ve)).toBeVisible();
+      await foto(page, "04-ideia-digitando");
+    }
     await page.getByRole("textbox", { name: "Escreva sua ideia de negócio" }).fill(j.ideia.texto);
     await vis(page, j.ideia.opcao).click();
     if (j.ideia.tipo) await vis(page, j.ideia.tipo).click();   // ideia sem par: a pessoa diz como o negócio funciona
@@ -157,7 +162,7 @@ test("João, lanchonete: cadastro, nota, troca do plano pelo contato e WhatsApp"
 
 test("Ideia escrita: geladinho começa em R$ 4, não no preço de açaí", async ({ page }) => {
   await prepara(page);
-  await ateVendas(page, { ideia: { texto: "geladinho gourmet", opcao: "Geladinho e sacolé" } });
+  await ateVendas(page, { ideia: { texto: "geladinho gourmet", opcao: "Geladinho e sacolé", digitando: { texto: "sorve", ve: "Açaí e sorvete" } } });
   await expect(vis(page, "R$ 4")).toBeVisible();
   await expect(page.getByText("R$ 18", { exact: true }).filter({ visible: true })).toHaveCount(0);
 });

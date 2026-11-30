@@ -179,6 +179,12 @@ def test_busca_de_ideias(cliente):
     assert cliente.get("/v1/ideias", params={"busca": "de da do"}).json() == []
 
 
+def test_busca_de_ideias_enquanto_digita(cliente):
+    for parcial, esperado in [("sorve", "acai"), ("gelad", "geladinho"), ("manicu", "estetica"), ("lanch", "lanchonete")]:
+        r = cliente.get("/v1/ideias", params={"busca": parcial}).json()
+        assert esperado in [x["id"] for x in r[:3]], (parcial, [x["id"] for x in r])   # entre as 3 primeiras ("gelad" também é gelado/gelada)
+
+
 def test_insights_aceita_ideia_curada(cliente):
     r = cliente.get("/v1/insights", params={"municipio": "3500003", "atividade": "acai"})
     assert r.status_code in (200, 404)   # 404 só se a fixture não tiver o município
