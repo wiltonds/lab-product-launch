@@ -147,11 +147,24 @@ def mapa_de_acentos(nomes) -> dict[str, str]:
     return {**mapa, **ACENTOS_EXTRA}
 
 
+# Abreviações que a Receita usa no nome do bairro ("Tab dos Martins", "Cj Joao Paulo").
+ABREVIACOES = {
+    "TAB": "Tabuleiro", "CJ": "Conjunto", "CJTO": "Conjunto", "CONJ": "Conjunto", "JD": "Jardim", "JDM": "Jardim",
+    "VL": "Vila", "RES": "Residencial", "LOT": "Loteamento", "PQ": "Parque", "STA": "Santa", "STO": "Santo",
+    "NSA": "Nossa", "SRA": "Senhora", "SR": "Senhor", "DR": "Doutor", "PROF": "Professor", "GAL": "General",
+    "CEL": "Coronel", "PRES": "Presidente", "DEP": "Deputado", "GOV": "Governador", "SEN": "Senador",
+}
+
+
 def acentuar(d: dict, nome: str) -> str:
-    """Devolve o nome do bairro com acentos, palavra a palavra (a Receita grava sem acento)."""
+    """Devolve o nome do bairro por extenso e com acentos, palavra a palavra (a Receita grava abreviado e sem acento)."""
     mapa = d.get("acentos") or {}
     out = []
     for w in str(nome).split():
+        chave = normalizar_nome(w.rstrip("."))
+        if chave in ABREVIACOES:
+            out.append(ABREVIACOES[chave])
+            continue
         a = mapa.get(normalizar_nome(w))
         out.append(a if a and len(w) >= 3 else w)
     return " ".join(out)

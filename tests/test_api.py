@@ -140,3 +140,5 @@ def test_acentuar_bairros():
     assert main.acentuar(d, "Canaa") == "Canaã"
     assert main.acentuar(d, "Brasilia") == "Brasília"
     assert main.acentuar(d, "Primavera") == "Primavera"
+    assert main.acentuar(d, "Tab dos Martins") == "Tabuleiro dos Martins"
+    assert main.acentuar(d, "Cj Joao Paulo") == "Conjunto João Paulo"
