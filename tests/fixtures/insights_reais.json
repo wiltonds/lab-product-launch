@@ -1,0 +1,310 @@
+{
+ "lanchonete_arapiraca": {
+  "municipalityCode": "2700300",
+  "activityId": "lanchonete",
+  "modelVersion": "0.5.0 · edição 2026-10",
+  "generatedAt": "2026-11-14",
+  "signals": [
+   {
+    "id": "concorrencia",
+    "title": "Concorrência",
+    "confidence": "OBSERVADO",
+    "sampleSize": 432,
+    "source": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11",
+    "headline": "1 para cada 560 moradores (432 ativos)",
+    "verdict": "neutro",
+    "comparison": "Média de Alagoas: 1 para cada 580 moradores",
+    "detail": "Parecido com a média de Alagoas."
+   },
+   {
+    "id": "espaco",
+    "title": "Espaço no mercado",
+    "confidence": "ESTIMADO",
+    "source": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11",
+    "verdict": "atencao",
+    "sampleSize": 432,
+    "headline": "Tem 432; uma cidade parecida teria cerca de 257",
+    "detail": "Mais do que o esperado para uma cidade desse tamanho e renda: o mercado tende a ser mais disputado. Comparamos com cidades parecidas do Brasil todo.",
+    "comparison": "Faixa normal para Arapiraca: de 121 a 416"
+   },
+   {
+    "id": "sobrevivencia",
+    "title": "Sobrevivência",
+    "confidence": "OBSERVADO",
+    "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+    "verdict": "neutro",
+    "sampleSize": 423,
+    "headline": "73% seguem abertos após 2 anos",
+    "detail": "Faixa provável entre 70% e 76%. Base: 423 negócios abertos de 2019 a 2023.",
+    "comparison": "Média de Alagoas: 74%"
+   },
+   {
+    "id": "demanda",
+    "title": "Movimento do setor",
+    "confidence": "OBSERVADO",
+    "sampleSize": 636,
+    "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+    "verdict": "atencao",
+    "headline": "309 abriram e 327 fecharam nos últimos 3 anos",
+    "detail": "Tem fechado tanto ou mais do que abre: o setor está apertado na cidade.",
+    "comparison": "Alagoas: 3.451 abriram e 3.894 fecharam"
+   }
+  ],
+  "marketScore": {
+   "market": 36,
+   "survival": 66
+  },
+  "opportunities": {
+   "cities": [],
+   "activities": []
+  },
+  "limitations": [
+   "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+   "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+   "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+   "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+   "Classificação de atividade (CNAE) em validação."
+  ]
+ },
+ "salao_maceio_bairro": {
+  "municipalityCode": "2704302",
+  "activityId": "salao",
+  "modelVersion": "0.5.0 · edição 2026-10",
+  "generatedAt": "2026-11-14",
+  "signals": [
+   {
+    "id": "bairro",
+    "title": "No bairro Ponta Verde",
+    "confidence": "OBSERVADO",
+    "sampleSize": 5217,
+    "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+    "verdict": "neutro",
+    "headline": "147 salões e barbearias entre 5.217 empresas do bairro",
+    "detail": "Concorrência no bairro parecida com a do resto da cidade. Bairros com menos concorrência: Jaraguá, Centro, Farol.",
+    "comparison": "No bairro: 2,8 a cada 100 empresas, Na cidade: 3,7",
+    "nearby": [
+     "Jaraguá",
+     "Centro",
+     "Farol"
+    ]
+   },
+   {
+    "id": "concorrencia",
+    "title": "Concorrência",
+    "confidence": "OBSERVADO",
+    "sampleSize": 4228,
+    "source": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11",
+    "headline": "1 para cada 240 moradores (4.228 ativos)",
+    "verdict": "atencao",
+    "comparison": "Média de Alagoas: 1 para cada 430 moradores",
+    "detail": "Mais concorrentes por morador que a média de Alagoas."
+   },
+   {
+    "id": "espaco",
+    "title": "Espaço no mercado",
+    "confidence": "ESTIMADO",
+    "source": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11",
+    "verdict": "atencao",
+    "sampleSize": 4228,
+    "headline": "Tem 4.228; uma cidade parecida teria cerca de 2.525",
+    "detail": "Mais do que o esperado para uma cidade desse tamanho e renda: o mercado tende a ser mais disputado. Comparamos com cidades parecidas do Brasil todo.",
+    "comparison": "Faixa normal para Maceió: de 1.226 a 4.041"
+   },
+   {
+    "id": "sobrevivencia",
+    "title": "Sobrevivência",
+    "confidence": "OBSERVADO",
+    "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+    "verdict": "neutro",
+    "sampleSize": 3409,
+    "headline": "84% seguem abertos após 2 anos",
+    "detail": "Faixa provável entre 83% e 85%. Base: 3.409 negócios abertos de 2019 a 2023.",
+    "comparison": "Média de Alagoas: 83%"
+   },
+   {
+    "id": "demanda",
+    "title": "Movimento do setor",
+    "confidence": "OBSERVADO",
+    "sampleSize": 4708,
+    "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+    "verdict": "atencao",
+    "headline": "2.226 abriram e 2.482 fecharam nos últimos 3 anos",
+    "detail": "Tem fechado tanto ou mais do que abre: o setor está apertado na cidade.",
+    "comparison": "Alagoas: 3.848 abriram e 4.171 fecharam"
+   }
+  ],
+  "marketScore": {
+   "market": 36,
+   "survival": 87
+  },
+  "opportunities": {
+   "cities": [],
+   "activities": []
+  },
+  "limitations": [
+   "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+   "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+   "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+   "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+   "O CNAE 9602-5/01 junta barbearias, salões, manicure e pedicure. A contagem inclui todos.",
+   "Classificação de atividade (CNAE) em validação."
+  ]
+ },
+ "oficina_maceio": {
+  "municipalityCode": "2704302",
+  "activityId": "oficina",
+  "modelVersion": "0.5.0 · edição 2026-10",
+  "generatedAt": "2026-11-14",
+  "signals": [
+   {
+    "id": "concorrencia",
+    "title": "Concorrência",
+    "confidence": "OBSERVADO",
+    "sampleSize": 790,
+    "source": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11",
+    "headline": "1 para cada 1.250 moradores (790 ativos)",
+    "verdict": "atencao",
+    "comparison": "Média de Alagoas: 1 para cada 1.850 moradores",
+    "detail": "Mais concorrentes por morador que a média de Alagoas."
+   },
+   {
+    "id": "espaco",
+    "title": "Espaço no mercado",
+    "confidence": "ESTIMADO",
+    "source": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11",
+    "verdict": "neutro",
+    "sampleSize": 790,
+    "headline": "Tem 790; uma cidade parecida teria cerca de 678",
+    "detail": "Dentro do esperado para uma cidade desse tamanho e renda. Comparamos com cidades parecidas do Brasil todo.",
+    "comparison": "Faixa normal para Maceió: de 316 a 1.103"
+   },
+   {
+    "id": "sobrevivencia",
+    "title": "Sobrevivência",
+    "confidence": "OBSERVADO",
+    "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+    "verdict": "neutro",
+    "sampleSize": 522,
+    "headline": "82% seguem abertos após 2 anos",
+    "detail": "Faixa provável entre 80% e 84%. Base: 522 negócios abertos de 2019 a 2023.",
+    "comparison": "Média de Alagoas: 83%"
+   },
+   {
+    "id": "demanda",
+    "title": "Movimento do setor",
+    "confidence": "OBSERVADO",
+    "sampleSize": 759,
+    "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+    "verdict": "neutro",
+    "headline": "416 abriram e 343 fecharam nos últimos 3 anos",
+    "detail": "Abre e fecha no mesmo ritmo do estado.",
+    "comparison": "Alagoas: 927 abriram e 691 fecharam"
+   }
+  ],
+  "marketScore": {
+   "market": 53,
+   "survival": 84
+  },
+  "opportunities": {
+   "cities": [],
+   "activities": []
+  },
+  "limitations": [
+   "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+   "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+   "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+   "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+   "Classificação de atividade (CNAE) em validação."
+  ]
+ },
+ "barbearia_arapiraca": {
+  "municipalityCode": "2700300",
+  "activityId": "barbearia",
+  "modelVersion": "0.5.0 · edição 2026-10",
+  "generatedAt": "2026-11-14",
+  "signals": [
+   {
+    "id": "concorrencia",
+    "title": "Concorrência",
+    "confidence": "OBSERVADO",
+    "sampleSize": 706,
+    "source": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11",
+    "headline": "1 para cada 350 moradores (706 ativos)",
+    "verdict": "neutro",
+    "comparison": "Média de Alagoas: 1 para cada 430 moradores",
+    "detail": "Parecido com a média de Alagoas."
+   },
+   {
+    "id": "espaco",
+    "title": "Espaço no mercado",
+    "confidence": "ESTIMADO",
+    "source": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11",
+    "verdict": "neutro",
+    "sampleSize": 706,
+    "headline": "Tem 706; uma cidade parecida teria cerca de 465",
+    "detail": "Dentro do esperado para uma cidade desse tamanho e renda. Comparamos com cidades parecidas do Brasil todo.",
+    "comparison": "Faixa normal para Arapiraca: de 225 a 746"
+   },
+   {
+    "id": "sobrevivencia",
+    "title": "Sobrevivência",
+    "confidence": "OBSERVADO",
+    "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+    "verdict": "neutro",
+    "sampleSize": 542,
+    "headline": "83% seguem abertos após 2 anos",
+    "detail": "Faixa provável entre 81% e 85%. Base: 542 negócios abertos de 2019 a 2023.",
+    "comparison": "Média de Alagoas: 83%"
+   },
+   {
+    "id": "demanda",
+    "title": "Movimento do setor",
+    "confidence": "OBSERVADO",
+    "sampleSize": 635,
+    "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+    "verdict": "neutro",
+    "headline": "319 abriram e 316 fecharam nos últimos 3 anos",
+    "detail": "Abre e fecha no mesmo ritmo do estado.",
+    "comparison": "Alagoas: 3.848 abriram e 4.171 fecharam"
+   }
+  ],
+  "marketScore": {
+   "market": 41,
+   "survival": 86
+  },
+  "opportunities": {
+   "cities": [
+    {
+     "code": "2702306",
+     "name": "Coruripe",
+     "uf": "AL",
+     "active": 82,
+     "expected": 92
+    },
+    {
+     "code": "2706307",
+     "name": "Palmeira dos Índios",
+     "uf": "AL",
+     "active": 105,
+     "expected": 101
+    },
+    {
+     "code": "2709301",
+     "name": "União dos Palmares",
+     "uf": "AL",
+     "active": 99,
+     "expected": 93
+    }
+   ],
+   "activities": []
+  },
+  "limitations": [
+   "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+   "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+   "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+   "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+   "O CNAE 9602-5/01 junta barbearias, salões, manicure e pedicure. A contagem inclui todos.",
+   "Classificação de atividade (CNAE) em validação."
+  ]
+ }
+}

@@ -11,6 +11,15 @@ services:
     envVars:
       - key: CORS_ORIGINS
         value: "*"   # depois do primeiro deploy, troque pelo endereço do web app
+      # Análises guardadas (api/banco.py). Sem DATABASE_URL a API guarda em memória e perde tudo ao reiniciar.
+      # Supabase > Project Settings > Database > Connection string (pooler, modo transação, porta 6543).
+      - key: DATABASE_URL
+        sync: false
+      # Login: a API confere o token do app no Supabase Auth.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
 
   - type: web
     name: lab-do-meu-negocio

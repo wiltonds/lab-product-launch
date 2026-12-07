@@ -1,0 +1,5157 @@
+{
+ "insights": {
+  "oficina_sem_nota": {
+   "municipalityCode": "2704302",
+   "activityId": "oficina",
+   "modelVersion": "0.5.0 · edição 2026-10",
+   "generatedAt": "2026-11-14",
+   "signals": [
+    {
+     "id": "concorrencia",
+     "title": "Concorrência",
+     "confidence": "OBSERVADO",
+     "sampleSize": 790,
+     "source": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11",
+     "headline": "1 para cada 1.250 moradores (790 ativos)",
+     "verdict": "atencao",
+     "comparison": "Média de Alagoas: 1 para cada 1.850 moradores",
+     "detail": "Mais concorrentes por morador que a média de Alagoas."
+    },
+    {
+     "id": "espaco",
+     "title": "Espaço no mercado",
+     "confidence": "ESTIMADO",
+     "source": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11",
+     "verdict": "neutro",
+     "sampleSize": 790,
+     "headline": "Tem 790; uma cidade parecida teria cerca de 678",
+     "detail": "Dentro do esperado para uma cidade desse tamanho e renda. Comparamos com cidades parecidas do Brasil todo.",
+     "comparison": "Faixa normal para Maceió: de 316 a 1.103"
+    },
+    {
+     "id": "sobrevivencia",
+     "title": "Sobrevivência",
+     "confidence": "OBSERVADO",
+     "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+     "verdict": "neutro",
+     "sampleSize": 522,
+     "headline": "82% seguem abertos após 2 anos",
+     "detail": "Faixa provável entre 80% e 84%. Base: 522 negócios abertos de 2019 a 2023.",
+     "comparison": "Média de Alagoas: 83%"
+    },
+    {
+     "id": "demanda",
+     "title": "Movimento do setor",
+     "confidence": "OBSERVADO",
+     "sampleSize": 759,
+     "source": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11",
+     "verdict": "neutro",
+     "headline": "416 abriram e 343 fecharam nos últimos 3 anos",
+     "detail": "Abre e fecha no mesmo ritmo do estado.",
+     "comparison": "Alagoas: 927 abriram e 691 fecharam"
+    }
+   ],
+   "marketScore": {
+    "market": null,
+    "survival": 55
+   },
+   "opportunities": {
+    "cities": [],
+    "activities": []
+   },
+   "limitations": [
+    "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+    "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+    "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+    "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+    "Classificação de atividade (CNAE) em validação."
+   ]
+  }
+ },
+ "cenarios": [
+  {
+   "nome": "padrao sem dados",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "",
+     "experience": "",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 30000,
+     "reserve": 12000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "",
+     "municipality": "Maceió",
+     "municipalityCode": "2704302",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": null,
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Seu negócio",
+    "cidade": "Maceió",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": false,
+    "molde": null,
+    "alavancas": {
+     "preco": 45,
+     "vendasDia": 12,
+     "diasMes": 26,
+     "custoVariavel": 30,
+     "fixos": 570,
+     "aluguel": 1800,
+     "retirada": 1500,
+     "investimento": 30000,
+     "ajudantes": 0
+    },
+    "resumo": {
+     "paraComecar": 37110,
+     "capitalGiro": 7110,
+     "vendasDiaParaRetirada": 4.725274725274726,
+     "vendasDiaSemRetirada": 2.8937728937728937,
+     "sobraMes3": 7458,
+     "fecha": true,
+     "folga": 7.274725274725274,
+     "sobraDoDinheiro": -7110,
+     "mesesDeCasa": 4.8,
+     "retornoEmMeses": 7
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 5616,
+      "custoVariavel": 1684.8,
+      "fixos": 2370,
+      "sobra": 1561.1999999999998,
+      "retirada": 1500,
+      "resultado": 61.19999999999982,
+      "caixa": 61.19999999999982
+     },
+     {
+      "mes": 2,
+      "vendas": 9828,
+      "custoVariavel": 2948.4,
+      "fixos": 2370,
+      "sobra": 4509.6,
+      "retirada": 1500,
+      "resultado": 3009.6000000000004,
+      "caixa": 3070.8
+     },
+     {
+      "mes": 3,
+      "vendas": 14040,
+      "custoVariavel": 4212,
+      "fixos": 2370,
+      "sobra": 7458,
+      "retirada": 1500,
+      "resultado": 5958,
+      "caixa": 9028.8
+     },
+     {
+      "mes": 4,
+      "vendas": 14040,
+      "custoVariavel": 4212,
+      "fixos": 2370,
+      "sobra": 7458,
+      "retirada": 1500,
+      "resultado": 5958,
+      "caixa": 14986.8
+     },
+     {
+      "mes": 5,
+      "vendas": 14040,
+      "custoVariavel": 4212,
+      "fixos": 2370,
+      "sobra": 7458,
+      "retirada": 1500,
+      "resultado": 5958,
+      "caixa": 20944.8
+     },
+     {
+      "mes": 6,
+      "vendas": 14040,
+      "custoVariavel": 4212,
+      "fixos": 2370,
+      "sobra": 7458,
+      "retirada": 1500,
+      "resultado": 5958,
+      "caixa": 26902.8
+     },
+     {
+      "mes": 7,
+      "vendas": 14040,
+      "custoVariavel": 4212,
+      "fixos": 2370,
+      "sobra": 7458,
+      "retirada": 1500,
+      "resultado": 5958,
+      "caixa": 32860.8
+     },
+     {
+      "mes": 8,
+      "vendas": 14040,
+      "custoVariavel": 4212,
+      "fixos": 2370,
+      "sobra": 7458,
+      "retirada": 1500,
+      "resultado": 5958,
+      "caixa": 38818.8
+     },
+     {
+      "mes": 9,
+      "vendas": 14040,
+      "custoVariavel": 4212,
+      "fixos": 2370,
+      "sobra": 7458,
+      "retirada": 1500,
+      "resultado": 5958,
+      "caixa": 44776.8
+     },
+     {
+      "mes": 10,
+      "vendas": 14040,
+      "custoVariavel": 4212,
+      "fixos": 2370,
+      "sobra": 7458,
+      "retirada": 1500,
+      "resultado": 5958,
+      "caixa": 50734.8
+     },
+     {
+      "mes": 11,
+      "vendas": 14040,
+      "custoVariavel": 4212,
+      "fixos": 2370,
+      "sobra": 7458,
+      "retirada": 1500,
+      "resultado": 5958,
+      "caixa": 56692.8
+     },
+     {
+      "mes": 12,
+      "vendas": 14040,
+      "custoVariavel": 4212,
+      "fixos": 2370,
+      "sobra": 7458,
+      "retirada": 1500,
+      "resultado": 5958,
+      "caixa": 62650.8
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 8845.199999999999,
+      "resultadoMes": 2321.6399999999985
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 14040,
+      "resultadoMes": 5958
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 20077.200000000004,
+      "resultadoMes": 10184.040000000003
+     }
+    ],
+    "mercado": null,
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Folga de 7,3 vendas por dia acima do necessário"
+      }
+     ],
+     "fraquezas": [
+      {
+       "texto": "Faltam R$ 7.110 para abrir e aguentar 3 meses"
+      }
+     ],
+     "oportunidades": [],
+     "ameacas": []
+    },
+    "riscos": [
+     {
+      "texto": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 7.110."
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Comece menor: corte o investimento para caber no seu dinheiro e deixe 3 meses de contas guardados antes de abrir."
+     },
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 6 vendas por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     }
+    ],
+    "passos": [],
+    "canvas": []
+   },
+   "indice": {
+    "score": 90,
+    "label": "Vinga, com boas chances",
+    "partial": true,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": null
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": null
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 90
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": null
+     }
+    ],
+    "reason": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 7.110.",
+    "action": "Comece menor: corte o investimento para caber no seu dinheiro e deixe 3 meses de contas guardados antes de abrir."
+   }
+  },
+  {
+   "nome": "padrao sem plano",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "",
+     "experience": "",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 30000,
+     "reserve": 12000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "",
+     "municipality": "Maceió",
+     "municipalityCode": "2704302",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": null,
+   "alavancas": null,
+   "semPlano": true,
+   "plano": null,
+   "indice": {
+    "score": 88,
+    "label": "Vinga, com boas chances",
+    "partial": true,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": null
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": null
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 88
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": null
+     }
+    ],
+    "reason": "O dinheiro para abrir não cobre o investimento e o capital de giro.",
+    "action": "Liste tudo o que precisa comprar e marque o que pode esperar ou ser usado."
+   }
+  },
+  {
+   "nome": "lanchonete iniciante",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "Só tenho a ideia",
+     "experience": "Nunca trabalhei nisso",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 20000,
+     "reserve": 12000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Lanchonete",
+     "municipality": "Arapiraca",
+     "municipalityCode": "2700300",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": "lanchonete_arapiraca",
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Lanchonete",
+    "cidade": "Arapiraca",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": false,
+    "molde": {
+     "id": "lanchonete",
+     "tipo": "unidade",
+     "unidade": "lanche",
+     "unidadePlural": "lanches",
+     "ticket": 22,
+     "vendasDia": 35,
+     "capacidade": 25,
+     "diasMes": 26,
+     "custoVariavel": 50,
+     "podeEmCasa": true,
+     "investimento": {
+      "casa": 6000,
+      "ponto": 25000
+     },
+     "fixos": {
+      "casa": 450,
+      "ponto": 1400
+     },
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Fechar um cardápio curto (5 itens) com custo de cada um",
+      "Abrir MEI e vigilância sanitária",
+      "Vender para 20 conhecidos por encomenda",
+      "Teste de 2 semanas no delivery e no balcão"
+     ],
+     "canvas": {
+      "clientes": "Quem trabalha ou estuda perto e quer lanche rápido",
+      "proposta": "Lanche bom, rápido e com preço justo",
+      "canais": "Balcão, WhatsApp e app de entrega",
+      "relacionamento": "Cartão fidelidade e combo do dia",
+      "recursos": "Chapa, freezer, embalagens",
+      "atividades": "Comprar, preparar, vender, entregar",
+      "parcerias": "Fornecedor de pão e carnes; motoboy"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 22,
+     "vendasDia": 35,
+     "diasMes": 26,
+     "custoVariavel": 50,
+     "fixos": 1400,
+     "aluguel": 1800,
+     "retirada": 1500,
+     "investimento": 25000,
+     "ajudantes": 1
+    },
+    "resumo": {
+     "paraComecar": 40600,
+     "capitalGiro": 15600,
+     "vendasDiaParaRetirada": 23.426573426573427,
+     "vendasDiaSemRetirada": 18.181818181818183,
+     "sobraMes3": 4810,
+     "fecha": true,
+     "folga": 11.573426573426573,
+     "sobraDoDinheiro": -20600,
+     "mesesDeCasa": 4.8,
+     "retornoEmMeses": 11
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 8008,
+      "custoVariavel": 4004,
+      "fixos": 5200,
+      "sobra": -1196,
+      "retirada": 1500,
+      "resultado": -2696,
+      "caixa": -7696
+     },
+     {
+      "mes": 2,
+      "vendas": 14014,
+      "custoVariavel": 7007,
+      "fixos": 5200,
+      "sobra": 1807,
+      "retirada": 1500,
+      "resultado": 307,
+      "caixa": -7389
+     },
+     {
+      "mes": 3,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": -4079
+     },
+     {
+      "mes": 4,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": -769
+     },
+     {
+      "mes": 5,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 2541
+     },
+     {
+      "mes": 6,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 5851
+     },
+     {
+      "mes": 7,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 9161
+     },
+     {
+      "mes": 8,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 12471
+     },
+     {
+      "mes": 9,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 15781
+     },
+     {
+      "mes": 10,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 19091
+     },
+     {
+      "mes": 11,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 22401
+     },
+     {
+      "mes": 12,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 25711
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 12612.599999999999,
+      "resultadoMes": -393.7000000000007
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 20020,
+      "resultadoMes": 3310
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 28628.600000000002,
+      "resultadoMes": 7614.300000000001
+     }
+    ],
+    "mercado": {
+     "sinais": [
+      {
+       "titulo": "Concorrência",
+       "manchete": "1 para cada 560 moradores (432 ativos)",
+       "detalhe": "Parecido com a média de Alagoas.",
+       "comparacao": "Média de Alagoas: 1 para cada 580 moradores",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Espaço no mercado",
+       "manchete": "Tem 432; uma cidade parecida teria cerca de 257",
+       "detalhe": "Mais do que o esperado para uma cidade desse tamanho e renda: o mercado tende a ser mais disputado. Comparamos com cidades parecidas do Brasil todo.",
+       "comparacao": "Faixa normal para Arapiraca: de 121 a 416",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Sobrevivência",
+       "manchete": "73% seguem abertos após 2 anos",
+       "detalhe": "Faixa provável entre 70% e 76%. Base: 423 negócios abertos de 2019 a 2023.",
+       "comparacao": "Média de Alagoas: 74%",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      },
+      {
+       "titulo": "Movimento do setor",
+       "manchete": "309 abriram e 327 fecharam nos últimos 3 anos",
+       "detalhe": "Tem fechado tanto ou mais do que abre: o setor está apertado na cidade.",
+       "comparacao": "Alagoas: 3.451 abriram e 3.894 fecharam",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ],
+     "menosDisputadas": [],
+     "bairrosMenosDisputados": [],
+     "limitacoes": [
+      "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+      "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+      "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+      "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+      "Classificação de atividade (CNAE) em validação."
+     ]
+    },
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Folga de 11,6 lanches por dia acima do necessário"
+      }
+     ],
+     "fraquezas": [
+      {
+       "texto": "Nunca trabalhou no ramo: aprenda antes de investir alto"
+      },
+      {
+       "texto": "Faltam R$ 20.600 para abrir e aguentar 3 meses"
+      }
+     ],
+     "oportunidades": [],
+     "ameacas": [
+      {
+       "texto": "Espaço no mercado: Tem 432; uma cidade parecida teria cerca de 257",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "texto": "Movimento do setor: 309 abriram e 327 fecharam nos últimos 3 anos",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ]
+    },
+    "riscos": [
+     {
+      "texto": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 20.600."
+     },
+     {
+      "texto": "Concorrência: 1 para cada 560 moradores (432 ativos).",
+      "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Com R$ 20.000, comece em casa ou por entrega: R$ 7.350 para abrir e aguentar 3 meses. Alugue o ponto quando passar de 20 lanches por dia."
+     },
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 18 lanches por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     }
+    ],
+    "passos": [
+     "Fechar um cardápio curto (5 itens) com custo de cada um",
+     "Abrir MEI e vigilância sanitária",
+     "Vender para 20 conhecidos por encomenda",
+     "Teste de 2 semanas no delivery e no balcão"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Quem trabalha ou estuda perto e quer lanche rápido"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Lanche bom, rápido e com preço justo"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "Balcão, WhatsApp e app de entrega"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Cartão fidelidade e combo do dia"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 22 por lanche"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Chapa, freezer, embalagens"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Comprar, preparar, vender, entregar"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Fornecedor de pão e carnes; motoboy"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "50% em cada venda; R$ 5.200 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 51,
+    "label": "Dá, mas ajuste antes de investir",
+    "partial": false,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": 36
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": 66
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 67
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": 27
+     }
+    ],
+    "reason": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 20.600.",
+    "action": "Com R$ 20.000, comece em casa ou por entrega: R$ 7.350 para abrir e aguentar 3 meses. Alugue o ponto quando passar de 20 lanches por dia."
+   }
+  },
+  {
+   "nome": "lanchonete recomeco",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "Perdi o emprego e preciso de renda",
+     "stage": "Estou pesquisando e fazendo contas",
+     "experience": "Sim, um pouco",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 20000,
+     "reserve": 3000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Lanchonete",
+     "municipality": "Arapiraca",
+     "municipalityCode": "2700300",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": "lanchonete_arapiraca",
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Lanchonete",
+    "cidade": "Arapiraca",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": false,
+    "molde": {
+     "id": "lanchonete",
+     "tipo": "unidade",
+     "unidade": "lanche",
+     "unidadePlural": "lanches",
+     "ticket": 22,
+     "vendasDia": 35,
+     "capacidade": 25,
+     "diasMes": 26,
+     "custoVariavel": 50,
+     "podeEmCasa": true,
+     "investimento": {
+      "casa": 6000,
+      "ponto": 25000
+     },
+     "fixos": {
+      "casa": 450,
+      "ponto": 1400
+     },
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Fechar um cardápio curto (5 itens) com custo de cada um",
+      "Abrir MEI e vigilância sanitária",
+      "Vender para 20 conhecidos por encomenda",
+      "Teste de 2 semanas no delivery e no balcão"
+     ],
+     "canvas": {
+      "clientes": "Quem trabalha ou estuda perto e quer lanche rápido",
+      "proposta": "Lanche bom, rápido e com preço justo",
+      "canais": "Balcão, WhatsApp e app de entrega",
+      "relacionamento": "Cartão fidelidade e combo do dia",
+      "recursos": "Chapa, freezer, embalagens",
+      "atividades": "Comprar, preparar, vender, entregar",
+      "parcerias": "Fornecedor de pão e carnes; motoboy"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 22,
+     "vendasDia": 35,
+     "diasMes": 26,
+     "custoVariavel": 50,
+     "fixos": 1400,
+     "aluguel": 1800,
+     "retirada": 1500,
+     "investimento": 25000,
+     "ajudantes": 1
+    },
+    "resumo": {
+     "paraComecar": 40600,
+     "capitalGiro": 15600,
+     "vendasDiaParaRetirada": 23.426573426573427,
+     "vendasDiaSemRetirada": 18.181818181818183,
+     "sobraMes3": 4810,
+     "fecha": true,
+     "folga": 11.573426573426573,
+     "sobraDoDinheiro": -20600,
+     "mesesDeCasa": 1.2,
+     "retornoEmMeses": 11
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 8008,
+      "custoVariavel": 4004,
+      "fixos": 5200,
+      "sobra": -1196,
+      "retirada": 1500,
+      "resultado": -2696,
+      "caixa": -7696
+     },
+     {
+      "mes": 2,
+      "vendas": 14014,
+      "custoVariavel": 7007,
+      "fixos": 5200,
+      "sobra": 1807,
+      "retirada": 1500,
+      "resultado": 307,
+      "caixa": -7389
+     },
+     {
+      "mes": 3,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": -4079
+     },
+     {
+      "mes": 4,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": -769
+     },
+     {
+      "mes": 5,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 2541
+     },
+     {
+      "mes": 6,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 5851
+     },
+     {
+      "mes": 7,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 9161
+     },
+     {
+      "mes": 8,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 12471
+     },
+     {
+      "mes": 9,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 15781
+     },
+     {
+      "mes": 10,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 19091
+     },
+     {
+      "mes": 11,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 22401
+     },
+     {
+      "mes": 12,
+      "vendas": 20020,
+      "custoVariavel": 10010,
+      "fixos": 5200,
+      "sobra": 4810,
+      "retirada": 1500,
+      "resultado": 3310,
+      "caixa": 25711
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 12612.599999999999,
+      "resultadoMes": -393.7000000000007
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 20020,
+      "resultadoMes": 3310
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 28628.600000000002,
+      "resultadoMes": 7614.300000000001
+     }
+    ],
+    "mercado": {
+     "sinais": [
+      {
+       "titulo": "Concorrência",
+       "manchete": "1 para cada 560 moradores (432 ativos)",
+       "detalhe": "Parecido com a média de Alagoas.",
+       "comparacao": "Média de Alagoas: 1 para cada 580 moradores",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Espaço no mercado",
+       "manchete": "Tem 432; uma cidade parecida teria cerca de 257",
+       "detalhe": "Mais do que o esperado para uma cidade desse tamanho e renda: o mercado tende a ser mais disputado. Comparamos com cidades parecidas do Brasil todo.",
+       "comparacao": "Faixa normal para Arapiraca: de 121 a 416",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Sobrevivência",
+       "manchete": "73% seguem abertos após 2 anos",
+       "detalhe": "Faixa provável entre 70% e 76%. Base: 423 negócios abertos de 2019 a 2023.",
+       "comparacao": "Média de Alagoas: 74%",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      },
+      {
+       "titulo": "Movimento do setor",
+       "manchete": "309 abriram e 327 fecharam nos últimos 3 anos",
+       "detalhe": "Tem fechado tanto ou mais do que abre: o setor está apertado na cidade.",
+       "comparacao": "Alagoas: 3.451 abriram e 3.894 fecharam",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ],
+     "menosDisputadas": [],
+     "bairrosMenosDisputados": [],
+     "limitacoes": [
+      "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+      "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+      "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+      "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+      "Classificação de atividade (CNAE) em validação."
+     ]
+    },
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Já tem alguma experiência no ramo"
+      },
+      {
+       "texto": "Folga de 11,6 lanches por dia acima do necessário"
+      }
+     ],
+     "fraquezas": [
+      {
+       "texto": "Faltam R$ 20.600 para abrir e aguentar 3 meses"
+      }
+     ],
+     "oportunidades": [],
+     "ameacas": [
+      {
+       "texto": "Espaço no mercado: Tem 432; uma cidade parecida teria cerca de 257",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "texto": "Movimento do setor: 309 abriram e 327 fecharam nos últimos 3 anos",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ]
+    },
+    "riscos": [
+     {
+      "texto": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 20.600."
+     },
+     {
+      "texto": "A reserva sustenta a casa por menos de 3 meses: negócio novo demora a pagar o dono."
+     },
+     {
+      "texto": "Concorrência: 1 para cada 560 moradores (432 ativos).",
+      "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Com R$ 20.000, comece em casa ou por entrega: R$ 7.350 para abrir e aguentar 3 meses. Alugue o ponto quando passar de 20 lanches por dia."
+     },
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 18 lanches por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     }
+    ],
+    "passos": [
+     "Fechar um cardápio curto (5 itens) com custo de cada um",
+     "Abrir MEI e vigilância sanitária",
+     "Vender para 20 conhecidos por encomenda",
+     "Teste de 2 semanas no delivery e no balcão"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Quem trabalha ou estuda perto e quer lanche rápido"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Lanche bom, rápido e com preço justo"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "Balcão, WhatsApp e app de entrega"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Cartão fidelidade e combo do dia"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 22 por lanche"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Chapa, freezer, embalagens"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Comprar, preparar, vender, entregar"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Fornecedor de pão e carnes; motoboy"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "50% em cada venda; R$ 5.200 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 51,
+    "label": "Dá, mas ajuste antes de investir",
+    "partial": false,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": 36
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": 66
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 49
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": 60
+     }
+    ],
+    "reason": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 20.600.",
+    "action": "Com R$ 20.000, comece em casa ou por entrega: R$ 7.350 para abrir e aguentar 3 meses. Alugue o ponto quando passar de 20 lanches por dia."
+   }
+  },
+  {
+   "nome": "salao em casa experiente",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "Já estou procurando o ponto",
+     "experience": "Sim, mais de 2 anos",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 15000,
+     "reserve": 20000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Salão de beleza",
+     "municipality": "Maceió",
+     "municipalityCode": "2704302",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": "",
+     "neighborhood": "PONTA VERDE"
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 0,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": "salao_maceio_bairro",
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Salão de beleza",
+    "cidade": "Maceió",
+    "uf": "AL",
+    "bairro": "PONTA VERDE",
+    "emCasa": true,
+    "molde": {
+     "id": "salao",
+     "tipo": "agenda",
+     "unidade": "atendimento",
+     "unidadePlural": "atendimentos",
+     "ticket": 60,
+     "vendasDia": 5,
+     "capacidade": 6,
+     "diasMes": 22,
+     "custoVariavel": 20,
+     "podeEmCasa": true,
+     "investimento": {
+      "casa": 3000,
+      "ponto": 20000
+     },
+     "fixos": {
+      "casa": 250,
+      "ponto": 800
+     },
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Escolher 3 serviços para começar (corte, escova, química)",
+      "Abrir MEI e montar o espaço",
+      "Atender conhecidas com desconto em troca de fotos",
+      "Agenda por 2 semanas: medir retorno das clientes"
+     ],
+     "canvas": {
+      "clientes": "Mulheres do bairro que cuidam do cabelo todo mês",
+      "proposta": "Atendimento perto de casa, com hora marcada",
+      "canais": "Instagram, WhatsApp, indicação",
+      "relacionamento": "Pacote mensal e lembrete de retorno",
+      "recursos": "Lavatório, secador, produtos",
+      "atividades": "Atender, agendar, comprar produtos",
+      "parcerias": "Distribuidora de cosméticos; manicure parceira"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 60,
+     "vendasDia": 5,
+     "diasMes": 26,
+     "custoVariavel": 20,
+     "fixos": 250,
+     "aluguel": 0,
+     "retirada": 1500,
+     "investimento": 3000,
+     "ajudantes": 0
+    },
+    "resumo": {
+     "paraComecar": 3750,
+     "capitalGiro": 750,
+     "vendasDiaParaRetirada": 1.4022435897435899,
+     "vendasDiaSemRetirada": 0.2003205128205128,
+     "sobraMes3": 5990,
+     "fecha": true,
+     "folga": 3.59775641025641,
+     "sobraDoDinheiro": 11250,
+     "mesesDeCasa": 12.5,
+     "retornoEmMeses": 2
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 3120,
+      "custoVariavel": 624,
+      "fixos": 250,
+      "sobra": 2246,
+      "retirada": 1500,
+      "resultado": 746,
+      "caixa": 12746
+     },
+     {
+      "mes": 2,
+      "vendas": 5460,
+      "custoVariavel": 1092,
+      "fixos": 250,
+      "sobra": 4118,
+      "retirada": 1500,
+      "resultado": 2618,
+      "caixa": 15364
+     },
+     {
+      "mes": 3,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 250,
+      "sobra": 5990,
+      "retirada": 1500,
+      "resultado": 4490,
+      "caixa": 19854
+     },
+     {
+      "mes": 4,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 250,
+      "sobra": 5990,
+      "retirada": 1500,
+      "resultado": 4490,
+      "caixa": 24344
+     },
+     {
+      "mes": 5,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 250,
+      "sobra": 5990,
+      "retirada": 1500,
+      "resultado": 4490,
+      "caixa": 28834
+     },
+     {
+      "mes": 6,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 250,
+      "sobra": 5990,
+      "retirada": 1500,
+      "resultado": 4490,
+      "caixa": 33324
+     },
+     {
+      "mes": 7,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 250,
+      "sobra": 5990,
+      "retirada": 1500,
+      "resultado": 4490,
+      "caixa": 37814
+     },
+     {
+      "mes": 8,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 250,
+      "sobra": 5990,
+      "retirada": 1500,
+      "resultado": 4490,
+      "caixa": 42304
+     },
+     {
+      "mes": 9,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 250,
+      "sobra": 5990,
+      "retirada": 1500,
+      "resultado": 4490,
+      "caixa": 46794
+     },
+     {
+      "mes": 10,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 250,
+      "sobra": 5990,
+      "retirada": 1500,
+      "resultado": 4490,
+      "caixa": 51284
+     },
+     {
+      "mes": 11,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 250,
+      "sobra": 5990,
+      "retirada": 1500,
+      "resultado": 4490,
+      "caixa": 55774
+     },
+     {
+      "mes": 12,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 250,
+      "sobra": 5990,
+      "retirada": 1500,
+      "resultado": 4490,
+      "caixa": 60264
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 4914,
+      "resultadoMes": 2181.2000000000003
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 7800,
+      "resultadoMes": 4490
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 11154,
+      "resultadoMes": 7173.200000000001
+     }
+    ],
+    "mercado": {
+     "sinais": [
+      {
+       "titulo": "No bairro Ponta Verde",
+       "manchete": "147 salões e barbearias entre 5.217 empresas do bairro",
+       "detalhe": "Concorrência no bairro parecida com a do resto da cidade. Bairros com menos concorrência: Jaraguá, Centro, Farol.",
+       "comparacao": "No bairro: 2,8 a cada 100 empresas, Na cidade: 3,7",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      },
+      {
+       "titulo": "Concorrência",
+       "manchete": "1 para cada 240 moradores (4.228 ativos)",
+       "detalhe": "Mais concorrentes por morador que a média de Alagoas.",
+       "comparacao": "Média de Alagoas: 1 para cada 430 moradores",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Espaço no mercado",
+       "manchete": "Tem 4.228; uma cidade parecida teria cerca de 2.525",
+       "detalhe": "Mais do que o esperado para uma cidade desse tamanho e renda: o mercado tende a ser mais disputado. Comparamos com cidades parecidas do Brasil todo.",
+       "comparacao": "Faixa normal para Maceió: de 1.226 a 4.041",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Sobrevivência",
+       "manchete": "84% seguem abertos após 2 anos",
+       "detalhe": "Faixa provável entre 83% e 85%. Base: 3.409 negócios abertos de 2019 a 2023.",
+       "comparacao": "Média de Alagoas: 83%",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      },
+      {
+       "titulo": "Movimento do setor",
+       "manchete": "2.226 abriram e 2.482 fecharam nos últimos 3 anos",
+       "detalhe": "Tem fechado tanto ou mais do que abre: o setor está apertado na cidade.",
+       "comparacao": "Alagoas: 3.848 abriram e 4.171 fecharam",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ],
+     "menosDisputadas": [],
+     "bairrosMenosDisputados": [
+      "Jaraguá",
+      "Centro",
+      "Farol"
+     ],
+     "limitacoes": [
+      "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+      "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+      "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+      "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+      "O CNAE 9602-5/01 junta barbearias, salões, manicure e pedicure. A contagem inclui todos.",
+      "Classificação de atividade (CNAE) em validação."
+     ]
+    },
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Experiência de mais de 2 anos no ramo"
+      },
+      {
+       "texto": "Começa em casa: custo fixo baixo e risco menor"
+      },
+      {
+       "texto": "Folga de 3,6 atendimentos por dia acima do necessário"
+      }
+     ],
+     "fraquezas": [],
+     "oportunidades": [
+      {
+       "texto": "Bairros de Maceió com menos concorrência: Jaraguá, Centro, Farol",
+       "fonte": "Receita Federal (CNPJ)"
+      }
+     ],
+     "ameacas": [
+      {
+       "texto": "Concorrência: 1 para cada 240 moradores (4.228 ativos)",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      },
+      {
+       "texto": "Espaço no mercado: Tem 4.228; uma cidade parecida teria cerca de 2.525",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "texto": "Movimento do setor: 2.226 abriram e 2.482 fecharam nos últimos 3 anos",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ]
+    },
+    "riscos": [
+     {
+      "texto": "Concorrência: 1 para cada 240 moradores (4.228 ativos).",
+      "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 3 atendimentos por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     },
+     {
+      "texto": "Divulgue e atenda também nos bairros com menos concorrência: Jaraguá, Centro, Farol."
+     }
+    ],
+    "passos": [
+     "Escolher 3 serviços para começar (corte, escova, química)",
+     "Abrir MEI e montar o espaço",
+     "Atender conhecidas com desconto em troca de fotos",
+     "Agenda por 2 semanas: medir retorno das clientes"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Mulheres do bairro que cuidam do cabelo todo mês"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Atendimento perto de casa, com hora marcada"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "Instagram, WhatsApp, indicação"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Pacote mensal e lembrete de retorno"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 60 por atendimento"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Lavatório, secador, produtos"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Atender, agendar, comprar produtos"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Distribuidora de cosméticos; manicure parceira"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "20% em cada venda; R$ 250 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 75,
+    "label": "Vinga, com boas chances",
+    "partial": false,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": 36
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": 87
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 100
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": 86
+     }
+    ],
+    "reason": "O mercado de salão de beleza em Maceió está mais disputado do que o normal.",
+    "action": "Visite 3 concorrentes e anote preço, fila e o que falta neles. Seu diferencial nasce daí."
+   }
+  },
+  {
+   "nome": "oficina sem dinheiro",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "",
+     "experience": "Sim, um pouco",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 5000,
+     "reserve": 2000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Oficina mecânica",
+     "municipality": "Maceió",
+     "municipalityCode": "2704302",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": "oficina_maceio",
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Oficina mecânica",
+    "cidade": "Maceió",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": false,
+    "molde": {
+     "id": "oficina",
+     "tipo": "agenda",
+     "unidade": "serviço",
+     "unidadePlural": "serviços",
+     "ticket": 180,
+     "vendasDia": 3,
+     "capacidade": 3,
+     "diasMes": 24,
+     "custoVariavel": 45,
+     "podeEmCasa": true,
+     "investimento": {
+      "casa": 6000,
+      "ponto": 25000
+     },
+     "fixos": {
+      "casa": 300,
+      "ponto": 1200
+     },
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Escolher os serviços rápidos (óleo, freio, revisão)",
+      "Ferramentas mínimas e ponto de descarte de óleo",
+      "Oferecer revisão a motoristas de aplicativo",
+      "2 semanas de agenda: medir serviços e retorno"
+     ],
+     "canvas": {
+      "clientes": "Motoristas e motoboys que dependem do veículo",
+      "proposta": "Serviço rápido, preço claro, peça mostrada",
+      "canais": "WhatsApp, indicação, autopeças",
+      "relacionamento": "Lembrete de revisão",
+      "recursos": "Ferramentas, elevador ou macaco, espaço",
+      "atividades": "Diagnosticar, consertar, comprar peças",
+      "parcerias": "Autopeças; pontos de táxi e mototáxi"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 180,
+     "vendasDia": 3,
+     "diasMes": 26,
+     "custoVariavel": 45,
+     "fixos": 1200,
+     "aluguel": 1800,
+     "retirada": 1500,
+     "investimento": 25000,
+     "ajudantes": 0
+    },
+    "resumo": {
+     "paraComecar": 34000,
+     "capitalGiro": 9000,
+     "vendasDiaParaRetirada": 1.748251748251748,
+     "vendasDiaSemRetirada": 1.1655011655011653,
+     "sobraMes3": 4722,
+     "fecha": true,
+     "folga": 1.251748251748252,
+     "sobraDoDinheiro": -29000,
+     "mesesDeCasa": 0.8,
+     "retornoEmMeses": 10
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 5616,
+      "custoVariavel": 2527.2,
+      "fixos": 3000,
+      "sobra": 88.80000000000018,
+      "retirada": 1500,
+      "resultado": -1411.1999999999998,
+      "caixa": -21411.2
+     },
+     {
+      "mes": 2,
+      "vendas": 9828,
+      "custoVariavel": 4422.6,
+      "fixos": 3000,
+      "sobra": 2405.3999999999996,
+      "retirada": 1500,
+      "resultado": 905.3999999999996,
+      "caixa": -20505.800000000003
+     },
+     {
+      "mes": 3,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": -17283.800000000003
+     },
+     {
+      "mes": 4,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": -14061.800000000003
+     },
+     {
+      "mes": 5,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": -10839.800000000003
+     },
+     {
+      "mes": 6,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": -7617.800000000003
+     },
+     {
+      "mes": 7,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": -4395.800000000003
+     },
+     {
+      "mes": 8,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": -1173.800000000003
+     },
+     {
+      "mes": 9,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 2048.199999999997
+     },
+     {
+      "mes": 10,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 5270.199999999997
+     },
+     {
+      "mes": 11,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 8492.199999999997
+     },
+     {
+      "mes": 12,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 11714.199999999997
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 8845.199999999999,
+      "resultadoMes": 364.8599999999997
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 14040,
+      "resultadoMes": 3222.000000000001
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 20077.200000000004,
+      "resultadoMes": 6542.460000000003
+     }
+    ],
+    "mercado": {
+     "sinais": [
+      {
+       "titulo": "Concorrência",
+       "manchete": "1 para cada 1.250 moradores (790 ativos)",
+       "detalhe": "Mais concorrentes por morador que a média de Alagoas.",
+       "comparacao": "Média de Alagoas: 1 para cada 1.850 moradores",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Espaço no mercado",
+       "manchete": "Tem 790; uma cidade parecida teria cerca de 678",
+       "detalhe": "Dentro do esperado para uma cidade desse tamanho e renda. Comparamos com cidades parecidas do Brasil todo.",
+       "comparacao": "Faixa normal para Maceió: de 316 a 1.103",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Sobrevivência",
+       "manchete": "82% seguem abertos após 2 anos",
+       "detalhe": "Faixa provável entre 80% e 84%. Base: 522 negócios abertos de 2019 a 2023.",
+       "comparacao": "Média de Alagoas: 83%",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      },
+      {
+       "titulo": "Movimento do setor",
+       "manchete": "416 abriram e 343 fecharam nos últimos 3 anos",
+       "detalhe": "Abre e fecha no mesmo ritmo do estado.",
+       "comparacao": "Alagoas: 927 abriram e 691 fecharam",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ],
+     "menosDisputadas": [],
+     "bairrosMenosDisputados": [],
+     "limitacoes": [
+      "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+      "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+      "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+      "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+      "Classificação de atividade (CNAE) em validação."
+     ]
+    },
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Já tem alguma experiência no ramo"
+      },
+      {
+       "texto": "Folga de 1,3 serviços por dia acima do necessário"
+      }
+     ],
+     "fraquezas": [
+      {
+       "texto": "Faltam R$ 29.000 para abrir e aguentar 3 meses"
+      }
+     ],
+     "oportunidades": [],
+     "ameacas": [
+      {
+       "texto": "Concorrência: 1 para cada 1.250 moradores (790 ativos)",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      }
+     ]
+    },
+    "riscos": [
+     {
+      "texto": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 29.000."
+     },
+     {
+      "texto": "A reserva sustenta a casa por menos de 3 meses: negócio novo demora a pagar o dono."
+     },
+     {
+      "texto": "Concorrência: 1 para cada 1.250 moradores (790 ativos).",
+      "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Comece em casa ou por entrega (R$ 6.900 para abrir e aguentar 3 meses) e junte o que falta vendendo por encomenda."
+     },
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 2 serviços por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     }
+    ],
+    "passos": [
+     "Escolher os serviços rápidos (óleo, freio, revisão)",
+     "Ferramentas mínimas e ponto de descarte de óleo",
+     "Oferecer revisão a motoristas de aplicativo",
+     "2 semanas de agenda: medir serviços e retorno"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Motoristas e motoboys que dependem do veículo"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Serviço rápido, preço claro, peça mostrada"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "WhatsApp, indicação, autopeças"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Lembrete de revisão"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 180 por serviço"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Ferramentas, elevador ou macaco, espaço"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Diagnosticar, consertar, comprar peças"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Autopeças; pontos de táxi e mototáxi"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "45% em cada venda; R$ 3.000 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 60,
+    "label": "Vinga, com atenção",
+    "partial": false,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": 53
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": 84
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 48
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": 56
+     }
+    ],
+    "reason": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 29.000.",
+    "action": "Comece em casa ou por entrega (R$ 6.900 para abrir e aguentar 3 meses) e junte o que falta vendendo por encomenda."
+   }
+  },
+  {
+   "nome": "sem trabalho sem reserva",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "",
+     "experience": "Sim, um pouco",
+     "verified": false,
+     "status": "Sem trabalho no momento",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 50000,
+     "reserve": 0,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Barbearia",
+     "municipality": "Arapiraca",
+     "municipalityCode": "2700300",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 0,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": "barbearia_arapiraca",
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Barbearia",
+    "cidade": "Arapiraca",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": true,
+    "molde": {
+     "id": "barbearia",
+     "tipo": "agenda",
+     "unidade": "corte",
+     "unidadePlural": "cortes",
+     "ticket": 35,
+     "vendasDia": 9,
+     "capacidade": 10,
+     "diasMes": 24,
+     "custoVariavel": 10,
+     "podeEmCasa": true,
+     "investimento": {
+      "casa": 2500,
+      "ponto": 12000
+     },
+     "fixos": {
+      "casa": 200,
+      "ponto": 600
+     },
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Montar a cadeira e o kit (máquina, navalha, produtos)",
+      "Abrir MEI e perfil no Instagram com fotos de cortes",
+      "Cortar para 15 conhecidos com desconto em troca de indicação",
+      "Agenda por 2 semanas: medir horários vazios"
+     ],
+     "canvas": {
+      "clientes": "Homens do bairro que cortam a cada 2 a 4 semanas",
+      "proposta": "Corte com hora marcada, sem fila",
+      "canais": "Instagram, WhatsApp, indicação",
+      "relacionamento": "Plano mensal de cortes",
+      "recursos": "Cadeira, máquinas, espelho",
+      "atividades": "Atender, agendar, postar trabalhos",
+      "parcerias": "Distribuidor de produtos; academias"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 35,
+     "vendasDia": 9,
+     "diasMes": 26,
+     "custoVariavel": 10,
+     "fixos": 200,
+     "aluguel": 0,
+     "retirada": 1500,
+     "investimento": 2500,
+     "ajudantes": 0
+    },
+    "resumo": {
+     "paraComecar": 3100,
+     "capitalGiro": 600,
+     "vendasDiaParaRetirada": 2.075702075702076,
+     "vendasDiaSemRetirada": 0.2442002442002442,
+     "sobraMes3": 7171,
+     "fecha": true,
+     "folga": 6.924297924297925,
+     "sobraDoDinheiro": 46900,
+     "mesesDeCasa": 18.76,
+     "retornoEmMeses": 2
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 3276,
+      "custoVariavel": 327.6,
+      "fixos": 200,
+      "sobra": 2748.4,
+      "retirada": 1500,
+      "resultado": 1248.4,
+      "caixa": 48748.4
+     },
+     {
+      "mes": 2,
+      "vendas": 5733,
+      "custoVariavel": 573.3,
+      "fixos": 200,
+      "sobra": 4959.7,
+      "retirada": 1500,
+      "resultado": 3459.7,
+      "caixa": 52208.1
+     },
+     {
+      "mes": 3,
+      "vendas": 8190,
+      "custoVariavel": 819,
+      "fixos": 200,
+      "sobra": 7171,
+      "retirada": 1500,
+      "resultado": 5671,
+      "caixa": 57879.1
+     },
+     {
+      "mes": 4,
+      "vendas": 8190,
+      "custoVariavel": 819,
+      "fixos": 200,
+      "sobra": 7171,
+      "retirada": 1500,
+      "resultado": 5671,
+      "caixa": 63550.1
+     },
+     {
+      "mes": 5,
+      "vendas": 8190,
+      "custoVariavel": 819,
+      "fixos": 200,
+      "sobra": 7171,
+      "retirada": 1500,
+      "resultado": 5671,
+      "caixa": 69221.1
+     },
+     {
+      "mes": 6,
+      "vendas": 8190,
+      "custoVariavel": 819,
+      "fixos": 200,
+      "sobra": 7171,
+      "retirada": 1500,
+      "resultado": 5671,
+      "caixa": 74892.1
+     },
+     {
+      "mes": 7,
+      "vendas": 8190,
+      "custoVariavel": 819,
+      "fixos": 200,
+      "sobra": 7171,
+      "retirada": 1500,
+      "resultado": 5671,
+      "caixa": 80563.1
+     },
+     {
+      "mes": 8,
+      "vendas": 8190,
+      "custoVariavel": 819,
+      "fixos": 200,
+      "sobra": 7171,
+      "retirada": 1500,
+      "resultado": 5671,
+      "caixa": 86234.1
+     },
+     {
+      "mes": 9,
+      "vendas": 8190,
+      "custoVariavel": 819,
+      "fixos": 200,
+      "sobra": 7171,
+      "retirada": 1500,
+      "resultado": 5671,
+      "caixa": 91905.1
+     },
+     {
+      "mes": 10,
+      "vendas": 8190,
+      "custoVariavel": 819,
+      "fixos": 200,
+      "sobra": 7171,
+      "retirada": 1500,
+      "resultado": 5671,
+      "caixa": 97576.1
+     },
+     {
+      "mes": 11,
+      "vendas": 8190,
+      "custoVariavel": 819,
+      "fixos": 200,
+      "sobra": 7171,
+      "retirada": 1500,
+      "resultado": 5671,
+      "caixa": 103247.1
+     },
+     {
+      "mes": 12,
+      "vendas": 8190,
+      "custoVariavel": 819,
+      "fixos": 200,
+      "sobra": 7171,
+      "retirada": 1500,
+      "resultado": 5671,
+      "caixa": 108918.1
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 5159.7,
+      "resultadoMes": 2943.7299999999996
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 8190,
+      "resultadoMes": 5671
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 11711.699999999999,
+      "resultadoMes": 8840.529999999999
+     }
+    ],
+    "mercado": {
+     "sinais": [
+      {
+       "titulo": "Concorrência",
+       "manchete": "1 para cada 350 moradores (706 ativos)",
+       "detalhe": "Parecido com a média de Alagoas.",
+       "comparacao": "Média de Alagoas: 1 para cada 430 moradores",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Espaço no mercado",
+       "manchete": "Tem 706; uma cidade parecida teria cerca de 465",
+       "detalhe": "Dentro do esperado para uma cidade desse tamanho e renda. Comparamos com cidades parecidas do Brasil todo.",
+       "comparacao": "Faixa normal para Arapiraca: de 225 a 746",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Sobrevivência",
+       "manchete": "83% seguem abertos após 2 anos",
+       "detalhe": "Faixa provável entre 81% e 85%. Base: 542 negócios abertos de 2019 a 2023.",
+       "comparacao": "Média de Alagoas: 83%",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      },
+      {
+       "titulo": "Movimento do setor",
+       "manchete": "319 abriram e 316 fecharam nos últimos 3 anos",
+       "detalhe": "Abre e fecha no mesmo ritmo do estado.",
+       "comparacao": "Alagoas: 3.848 abriram e 4.171 fecharam",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ],
+     "menosDisputadas": [
+      "Coruripe",
+      "Palmeira dos Índios",
+      "União dos Palmares"
+     ],
+     "bairrosMenosDisputados": [],
+     "limitacoes": [
+      "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+      "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+      "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+      "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+      "O CNAE 9602-5/01 junta barbearias, salões, manicure e pedicure. A contagem inclui todos.",
+      "Classificação de atividade (CNAE) em validação."
+     ]
+    },
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Já tem alguma experiência no ramo"
+      },
+      {
+       "texto": "Começa em casa: custo fixo baixo e risco menor"
+      },
+      {
+       "texto": "Folga de 7 cortes por dia acima do necessário"
+      }
+     ],
+     "fraquezas": [
+      {
+       "texto": "Sem reserva para as contas da casa"
+      }
+     ],
+     "oportunidades": [],
+     "ameacas": []
+    },
+    "riscos": [
+     {
+      "texto": "Concorrência: 1 para cada 350 moradores (706 ativos).",
+      "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 5 cortes por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     }
+    ],
+    "passos": [
+     "Montar a cadeira e o kit (máquina, navalha, produtos)",
+     "Abrir MEI e perfil no Instagram com fotos de cortes",
+     "Cortar para 15 conhecidos com desconto em troca de indicação",
+     "Agenda por 2 semanas: medir horários vazios"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Homens do bairro que cortam a cada 2 a 4 semanas"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Corte com hora marcada, sem fila"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "Instagram, WhatsApp, indicação"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Plano mensal de cortes"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 35 por corte"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Cadeira, máquinas, espelho"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Atender, agendar, postar trabalhos"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Distribuidor de produtos; academias"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "10% em cada venda; R$ 200 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 63,
+    "label": "Vinga, com atenção",
+    "partial": false,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": 41
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": 86
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 70
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": 56
+     }
+    ],
+    "reason": "Sem renda e sem reserva, qualquer mês fraco do negócio falta na mesa de casa.",
+    "action": "Comece com o menor investimento possível e por encomenda, para ter renda já nas primeiras semanas."
+   }
+  },
+  {
+   "nome": "contas apertadas",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "Estou pesquisando e fazendo contas",
+     "experience": "Sim, um pouco",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 60000,
+     "reserve": 30000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Lanchonete",
+     "municipality": "Arapiraca",
+     "municipalityCode": "2700300",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 20,
+     "customersPerDay": 3,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": "lanchonete_arapiraca",
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Lanchonete",
+    "cidade": "Arapiraca",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": false,
+    "molde": {
+     "id": "lanchonete",
+     "tipo": "unidade",
+     "unidade": "lanche",
+     "unidadePlural": "lanches",
+     "ticket": 22,
+     "vendasDia": 35,
+     "capacidade": 25,
+     "diasMes": 26,
+     "custoVariavel": 50,
+     "podeEmCasa": true,
+     "investimento": {
+      "casa": 6000,
+      "ponto": 25000
+     },
+     "fixos": {
+      "casa": 450,
+      "ponto": 1400
+     },
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Fechar um cardápio curto (5 itens) com custo de cada um",
+      "Abrir MEI e vigilância sanitária",
+      "Vender para 20 conhecidos por encomenda",
+      "Teste de 2 semanas no delivery e no balcão"
+     ],
+     "canvas": {
+      "clientes": "Quem trabalha ou estuda perto e quer lanche rápido",
+      "proposta": "Lanche bom, rápido e com preço justo",
+      "canais": "Balcão, WhatsApp e app de entrega",
+      "relacionamento": "Cartão fidelidade e combo do dia",
+      "recursos": "Chapa, freezer, embalagens",
+      "atividades": "Comprar, preparar, vender, entregar",
+      "parcerias": "Fornecedor de pão e carnes; motoboy"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 20,
+     "vendasDia": 3,
+     "diasMes": 26,
+     "custoVariavel": 50,
+     "fixos": 1400,
+     "aluguel": 1800,
+     "retirada": 1500,
+     "investimento": 25000,
+     "ajudantes": 0
+    },
+    "resumo": {
+     "paraComecar": 34600,
+     "capitalGiro": 9600,
+     "vendasDiaParaRetirada": 18.076923076923077,
+     "vendasDiaSemRetirada": 12.307692307692308,
+     "sobraMes3": -2420,
+     "fecha": false,
+     "folga": -15.076923076923077,
+     "sobraDoDinheiro": 25400,
+     "mesesDeCasa": 22.16,
+     "retornoEmMeses": null
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 624,
+      "custoVariavel": 312,
+      "fixos": 3200,
+      "sobra": -2888,
+      "retirada": 1500,
+      "resultado": -4388,
+      "caixa": 30612
+     },
+     {
+      "mes": 2,
+      "vendas": 1092,
+      "custoVariavel": 546,
+      "fixos": 3200,
+      "sobra": -2654,
+      "retirada": 1500,
+      "resultado": -4154,
+      "caixa": 26458
+     },
+     {
+      "mes": 3,
+      "vendas": 1560,
+      "custoVariavel": 780,
+      "fixos": 3200,
+      "sobra": -2420,
+      "retirada": 1500,
+      "resultado": -3920,
+      "caixa": 22538
+     },
+     {
+      "mes": 4,
+      "vendas": 1560,
+      "custoVariavel": 780,
+      "fixos": 3200,
+      "sobra": -2420,
+      "retirada": 1500,
+      "resultado": -3920,
+      "caixa": 18618
+     },
+     {
+      "mes": 5,
+      "vendas": 1560,
+      "custoVariavel": 780,
+      "fixos": 3200,
+      "sobra": -2420,
+      "retirada": 1500,
+      "resultado": -3920,
+      "caixa": 14698
+     },
+     {
+      "mes": 6,
+      "vendas": 1560,
+      "custoVariavel": 780,
+      "fixos": 3200,
+      "sobra": -2420,
+      "retirada": 1500,
+      "resultado": -3920,
+      "caixa": 10778
+     },
+     {
+      "mes": 7,
+      "vendas": 1560,
+      "custoVariavel": 780,
+      "fixos": 3200,
+      "sobra": -2420,
+      "retirada": 1500,
+      "resultado": -3920,
+      "caixa": 6858
+     },
+     {
+      "mes": 8,
+      "vendas": 1560,
+      "custoVariavel": 780,
+      "fixos": 3200,
+      "sobra": -2420,
+      "retirada": 1500,
+      "resultado": -3920,
+      "caixa": 2938
+     },
+     {
+      "mes": 9,
+      "vendas": 1560,
+      "custoVariavel": 780,
+      "fixos": 3200,
+      "sobra": -2420,
+      "retirada": 1500,
+      "resultado": -3920,
+      "caixa": -982
+     },
+     {
+      "mes": 10,
+      "vendas": 1560,
+      "custoVariavel": 780,
+      "fixos": 3200,
+      "sobra": -2420,
+      "retirada": 1500,
+      "resultado": -3920,
+      "caixa": -4902
+     },
+     {
+      "mes": 11,
+      "vendas": 1560,
+      "custoVariavel": 780,
+      "fixos": 3200,
+      "sobra": -2420,
+      "retirada": 1500,
+      "resultado": -3920,
+      "caixa": -8822
+     },
+     {
+      "mes": 12,
+      "vendas": 1560,
+      "custoVariavel": 780,
+      "fixos": 3200,
+      "sobra": -2420,
+      "retirada": 1500,
+      "resultado": -3920,
+      "caixa": -12742
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 982.8,
+      "resultadoMes": -4208.6
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 1560,
+      "resultadoMes": -3920
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 2230.7999999999997,
+      "resultadoMes": -3584.6000000000004
+     }
+    ],
+    "mercado": {
+     "sinais": [
+      {
+       "titulo": "Concorrência",
+       "manchete": "1 para cada 560 moradores (432 ativos)",
+       "detalhe": "Parecido com a média de Alagoas.",
+       "comparacao": "Média de Alagoas: 1 para cada 580 moradores",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Espaço no mercado",
+       "manchete": "Tem 432; uma cidade parecida teria cerca de 257",
+       "detalhe": "Mais do que o esperado para uma cidade desse tamanho e renda: o mercado tende a ser mais disputado. Comparamos com cidades parecidas do Brasil todo.",
+       "comparacao": "Faixa normal para Arapiraca: de 121 a 416",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Sobrevivência",
+       "manchete": "73% seguem abertos após 2 anos",
+       "detalhe": "Faixa provável entre 70% e 76%. Base: 423 negócios abertos de 2019 a 2023.",
+       "comparacao": "Média de Alagoas: 74%",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      },
+      {
+       "titulo": "Movimento do setor",
+       "manchete": "309 abriram e 327 fecharam nos últimos 3 anos",
+       "detalhe": "Tem fechado tanto ou mais do que abre: o setor está apertado na cidade.",
+       "comparacao": "Alagoas: 3.451 abriram e 3.894 fecharam",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ],
+     "menosDisputadas": [],
+     "bairrosMenosDisputados": [],
+     "limitacoes": [
+      "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+      "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+      "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+      "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+      "Classificação de atividade (CNAE) em validação."
+     ]
+    },
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Já tem alguma experiência no ramo"
+      }
+     ],
+     "fraquezas": [
+      {
+       "texto": "Precisa de 18,1 lanches por dia e espera 3"
+      }
+     ],
+     "oportunidades": [],
+     "ameacas": [
+      {
+       "texto": "Espaço no mercado: Tem 432; uma cidade parecida teria cerca de 257",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "texto": "Movimento do setor: 309 abriram e 327 fecharam nos últimos 3 anos",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ]
+    },
+    "riscos": [
+     {
+      "texto": "O movimento que você espera não paga a sua retirada (3 de 18,1 lanches/dia)."
+     },
+     {
+      "texto": "Concorrência: 1 para cada 560 moradores (432 ativos).",
+      "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 2 lanches por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     },
+     {
+      "texto": "Comece em casa ou a domicílio e só alugue o ponto quando a agenda lotar."
+     }
+    ],
+    "passos": [
+     "Fechar um cardápio curto (5 itens) com custo de cada um",
+     "Abrir MEI e vigilância sanitária",
+     "Vender para 20 conhecidos por encomenda",
+     "Teste de 2 semanas no delivery e no balcão"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Quem trabalha ou estuda perto e quer lanche rápido"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Lanche bom, rápido e com preço justo"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "Balcão, WhatsApp e app de entrega"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Cartão fidelidade e combo do dia"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 20 por lanche"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Chapa, freezer, embalagens"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Comprar, preparar, vender, entregar"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Fornecedor de pão e carnes; motoboy"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "50% em cada venda; R$ 3.200 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 51,
+    "label": "Dá, mas ajuste antes de investir",
+    "partial": false,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": 36
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": 66
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 50
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": 60
+     }
+    ],
+    "reason": "O mercado de lanchonete em Arapiraca está mais disputado do que o normal.",
+    "action": "Visite 3 concorrentes e anote preço, fila e o que falta neles. Seu diferencial nasce daí."
+   }
+  },
+  {
+   "nome": "contas apertadas sem plano",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "Estou pesquisando e fazendo contas",
+     "experience": "Sim, um pouco",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 30000,
+     "reserve": 12000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Lanchonete",
+     "municipality": "Arapiraca",
+     "municipalityCode": "2700300",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 3,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": "lanchonete_arapiraca",
+   "alavancas": null,
+   "semPlano": true,
+   "plano": null,
+   "indice": {
+    "score": 48,
+    "label": "Dá, mas ajuste antes de investir",
+    "partial": false,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": 36
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": 66
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 38
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": 60
+     }
+    ],
+    "reason": "O mercado de lanchonete em Arapiraca está mais disputado do que o normal.",
+    "action": "Visite 3 concorrentes e anote preço, fila e o que falta neles. Seu diferencial nasce daí."
+   }
+  },
+  {
+   "nome": "ideia curada generica",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "",
+     "experience": "Sim, um pouco",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 9000,
+     "reserve": 500,
+     "personalMonthly": 1800,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Açaí no copo",
+     "municipality": "Maceió",
+     "municipalityCode": "2704302",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": "",
+     "ideia": {
+      "id": "acai",
+      "nome": "Açaí no copo",
+      "plural": "açaís",
+      "cnaes": [
+       "5611203"
+      ],
+      "tipo": "unidade",
+      "unidade": "copo",
+      "unidadePlural": "copos",
+      "podeEmCasa": true,
+      "curado": true,
+      "numeros": {
+       "ticket": 12,
+       "vendasDia": 40
+      }
+     }
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": null,
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Açaí no copo",
+    "cidade": "Maceió",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": false,
+    "molde": {
+     "id": "acai",
+     "tipo": "unidade",
+     "unidade": "copo",
+     "unidadePlural": "copos",
+     "ticket": 12,
+     "vendasDia": 40,
+     "capacidade": 25,
+     "diasMes": 26,
+     "custoVariavel": 45,
+     "investimento": {
+      "casa": 4000,
+      "ponto": 18000
+     },
+     "fixos": {
+      "casa": 400,
+      "ponto": 1200
+     },
+     "podeEmCasa": true,
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Calcular o custo de cada produto (ingredientes, embalagem)",
+      "Abrir MEI e ver as regras da prefeitura",
+      "Vender para 20 conhecidos por encomenda",
+      "Teste de 2 semanas e ajuste do preço"
+     ],
+     "canvas": {
+      "clientes": "Moradores do bairro e indicações",
+      "proposta": "Atendimento próximo, preço justo e confiança",
+      "canais": "WhatsApp, Instagram e indicação",
+      "relacionamento": "Contato direto e atendimento pós-venda",
+      "recursos": "Habilidade da pessoa e ferramentas",
+      "atividades": "Produzir ou atender e divulgar",
+      "parcerias": "Fornecedores e negócios vizinhos"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 12,
+     "vendasDia": 40,
+     "diasMes": 26,
+     "custoVariavel": 45,
+     "fixos": 1200,
+     "aluguel": 1800,
+     "retirada": 1500,
+     "investimento": 18000,
+     "ajudantes": 1
+    },
+    "resumo": {
+     "paraComecar": 33000,
+     "capitalGiro": 15000,
+     "vendasDiaParaRetirada": 37.878787878787875,
+     "vendasDiaSemRetirada": 29.137529137529135,
+     "sobraMes3": 1864,
+     "fecha": true,
+     "folga": 2.1212121212121247,
+     "sobraDoDinheiro": -24000,
+     "mesesDeCasa": 0.2777777777777778,
+     "retornoEmMeses": null
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 4992,
+      "custoVariavel": 2246.4,
+      "fixos": 5000,
+      "sobra": -2254.4,
+      "retirada": 1500,
+      "resultado": -3754.4,
+      "caixa": -12754.4
+     },
+     {
+      "mes": 2,
+      "vendas": 8736,
+      "custoVariavel": 3931.2,
+      "fixos": 5000,
+      "sobra": -195.19999999999982,
+      "retirada": 1500,
+      "resultado": -1695.1999999999998,
+      "caixa": -14449.599999999999
+     },
+     {
+      "mes": 3,
+      "vendas": 12480,
+      "custoVariavel": 5616,
+      "fixos": 5000,
+      "sobra": 1864,
+      "retirada": 1500,
+      "resultado": 364,
+      "caixa": -14085.599999999999
+     },
+     {
+      "mes": 4,
+      "vendas": 12480,
+      "custoVariavel": 5616,
+      "fixos": 5000,
+      "sobra": 1864,
+      "retirada": 1500,
+      "resultado": 364,
+      "caixa": -13721.599999999999
+     },
+     {
+      "mes": 5,
+      "vendas": 12480,
+      "custoVariavel": 5616,
+      "fixos": 5000,
+      "sobra": 1864,
+      "retirada": 1500,
+      "resultado": 364,
+      "caixa": -13357.599999999999
+     },
+     {
+      "mes": 6,
+      "vendas": 12480,
+      "custoVariavel": 5616,
+      "fixos": 5000,
+      "sobra": 1864,
+      "retirada": 1500,
+      "resultado": 364,
+      "caixa": -12993.599999999999
+     },
+     {
+      "mes": 7,
+      "vendas": 12480,
+      "custoVariavel": 5616,
+      "fixos": 5000,
+      "sobra": 1864,
+      "retirada": 1500,
+      "resultado": 364,
+      "caixa": -12629.599999999999
+     },
+     {
+      "mes": 8,
+      "vendas": 12480,
+      "custoVariavel": 5616,
+      "fixos": 5000,
+      "sobra": 1864,
+      "retirada": 1500,
+      "resultado": 364,
+      "caixa": -12265.599999999999
+     },
+     {
+      "mes": 9,
+      "vendas": 12480,
+      "custoVariavel": 5616,
+      "fixos": 5000,
+      "sobra": 1864,
+      "retirada": 1500,
+      "resultado": 364,
+      "caixa": -11901.599999999999
+     },
+     {
+      "mes": 10,
+      "vendas": 12480,
+      "custoVariavel": 5616,
+      "fixos": 5000,
+      "sobra": 1864,
+      "retirada": 1500,
+      "resultado": 364,
+      "caixa": -11537.599999999999
+     },
+     {
+      "mes": 11,
+      "vendas": 12480,
+      "custoVariavel": 5616,
+      "fixos": 5000,
+      "sobra": 1864,
+      "retirada": 1500,
+      "resultado": 364,
+      "caixa": -11173.599999999999
+     },
+     {
+      "mes": 12,
+      "vendas": 12480,
+      "custoVariavel": 5616,
+      "fixos": 5000,
+      "sobra": 1864,
+      "retirada": 1500,
+      "resultado": 364,
+      "caixa": -10809.599999999999
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 7862.4,
+      "resultadoMes": -2175.6800000000003
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 12480,
+      "resultadoMes": 364.0000000000009
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 17846.399999999998,
+      "resultadoMes": 3315.5200000000004
+     }
+    ],
+    "mercado": null,
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Já tem alguma experiência no ramo"
+      },
+      {
+       "texto": "Folga de 2,2 copos por dia acima do necessário"
+      }
+     ],
+     "fraquezas": [
+      {
+       "texto": "Faltam R$ 24.000 para abrir e aguentar 3 meses"
+      }
+     ],
+     "oportunidades": [],
+     "ameacas": []
+    },
+    "riscos": [
+     {
+      "texto": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 24.000."
+     },
+     {
+      "texto": "A reserva sustenta a casa por menos de 3 meses: negócio novo demora a pagar o dono."
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Com R$ 9.000, comece em casa ou por entrega: R$ 5.200 para abrir e aguentar 3 meses. Alugue o ponto quando passar de 20 copos por dia."
+     },
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 20 copos por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     }
+    ],
+    "passos": [
+     "Calcular o custo de cada produto (ingredientes, embalagem)",
+     "Abrir MEI e ver as regras da prefeitura",
+     "Vender para 20 conhecidos por encomenda",
+     "Teste de 2 semanas e ajuste do preço"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Moradores do bairro e indicações"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Atendimento próximo, preço justo e confiança"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "WhatsApp, Instagram e indicação"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Contato direto e atendimento pós-venda"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 12 por copo"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Habilidade da pessoa e ferramentas"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Produzir ou atender e divulgar"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Fornecedores e negócios vizinhos"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "45% em cada venda; R$ 5.000 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 27,
+    "label": "Ainda não: mude o plano antes",
+    "partial": true,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": null
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": null
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 12
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": 56
+     }
+    ],
+    "reason": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 24.000.",
+    "action": "Com R$ 9.000, comece em casa ou por entrega: R$ 5.200 para abrir e aguentar 3 meses. Alugue o ponto quando passar de 20 copos por dia."
+   }
+  },
+  {
+   "nome": "ideia sem dados",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "",
+     "experience": "",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 30000,
+     "reserve": 12000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Bicicletaria",
+     "municipality": "Maceió",
+     "municipalityCode": "2704302",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": "",
+     "ideia": {
+      "id": "bicicletaria",
+      "nome": "Bicicletaria",
+      "plural": "bicicletarias",
+      "cnaes": [],
+      "tipo": "agenda",
+      "curado": false,
+      "semDados": true
+     }
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": null,
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Bicicletaria",
+    "cidade": "Maceió",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": false,
+    "molde": {
+     "id": "bicicletaria",
+     "tipo": "agenda",
+     "unidade": "atendimento",
+     "unidadePlural": "atendimentos",
+     "ticket": 60,
+     "vendasDia": 5,
+     "capacidade": 6,
+     "diasMes": 22,
+     "custoVariavel": 20,
+     "investimento": {
+      "casa": 2500,
+      "ponto": 12000
+     },
+     "fixos": {
+      "casa": 250,
+      "ponto": 800
+     },
+     "podeEmCasa": true,
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Definir o preço de cada atendimento olhando 3 concorrentes",
+      "Abrir MEI e montar o perfil no WhatsApp Business",
+      "Fazer 5 atendimentos com desconto em troca de indicação",
+      "Teste de 2 semanas: meta de clientes por dia"
+     ],
+     "canvas": {
+      "clientes": "Moradores do bairro e indicações",
+      "proposta": "Atendimento próximo, preço justo e confiança",
+      "canais": "WhatsApp, Instagram e indicação",
+      "relacionamento": "Contato direto e atendimento pós-venda",
+      "recursos": "Habilidade da pessoa e ferramentas",
+      "atividades": "Produzir ou atender e divulgar",
+      "parcerias": "Fornecedores e negócios vizinhos"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 60,
+     "vendasDia": 5,
+     "diasMes": 26,
+     "custoVariavel": 20,
+     "fixos": 800,
+     "aluguel": 1800,
+     "retirada": 1500,
+     "investimento": 12000,
+     "ajudantes": 0
+    },
+    "resumo": {
+     "paraComecar": 19800,
+     "capitalGiro": 7800,
+     "vendasDiaParaRetirada": 3.2852564102564106,
+     "vendasDiaSemRetirada": 2.083333333333333,
+     "sobraMes3": 3640,
+     "fecha": true,
+     "folga": 1.7147435897435894,
+     "sobraDoDinheiro": 10200,
+     "mesesDeCasa": 8.88,
+     "retornoEmMeses": 9
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 3120,
+      "custoVariavel": 624,
+      "fixos": 2600,
+      "sobra": -104,
+      "retirada": 1500,
+      "resultado": -1604,
+      "caixa": 16396
+     },
+     {
+      "mes": 2,
+      "vendas": 5460,
+      "custoVariavel": 1092,
+      "fixos": 2600,
+      "sobra": 1768,
+      "retirada": 1500,
+      "resultado": 268,
+      "caixa": 16664
+     },
+     {
+      "mes": 3,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 2600,
+      "sobra": 3640,
+      "retirada": 1500,
+      "resultado": 2140,
+      "caixa": 18804
+     },
+     {
+      "mes": 4,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 2600,
+      "sobra": 3640,
+      "retirada": 1500,
+      "resultado": 2140,
+      "caixa": 20944
+     },
+     {
+      "mes": 5,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 2600,
+      "sobra": 3640,
+      "retirada": 1500,
+      "resultado": 2140,
+      "caixa": 23084
+     },
+     {
+      "mes": 6,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 2600,
+      "sobra": 3640,
+      "retirada": 1500,
+      "resultado": 2140,
+      "caixa": 25224
+     },
+     {
+      "mes": 7,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 2600,
+      "sobra": 3640,
+      "retirada": 1500,
+      "resultado": 2140,
+      "caixa": 27364
+     },
+     {
+      "mes": 8,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 2600,
+      "sobra": 3640,
+      "retirada": 1500,
+      "resultado": 2140,
+      "caixa": 29504
+     },
+     {
+      "mes": 9,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 2600,
+      "sobra": 3640,
+      "retirada": 1500,
+      "resultado": 2140,
+      "caixa": 31644
+     },
+     {
+      "mes": 10,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 2600,
+      "sobra": 3640,
+      "retirada": 1500,
+      "resultado": 2140,
+      "caixa": 33784
+     },
+     {
+      "mes": 11,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 2600,
+      "sobra": 3640,
+      "retirada": 1500,
+      "resultado": 2140,
+      "caixa": 35924
+     },
+     {
+      "mes": 12,
+      "vendas": 7800,
+      "custoVariavel": 1560,
+      "fixos": 2600,
+      "sobra": 3640,
+      "retirada": 1500,
+      "resultado": 2140,
+      "caixa": 38064
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 4914,
+      "resultadoMes": -168.79999999999973
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 7800,
+      "resultadoMes": 2140
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 11154,
+      "resultadoMes": 4823.200000000001
+     }
+    ],
+    "mercado": null,
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Folga de 1,8 atendimentos por dia acima do necessário"
+      }
+     ],
+     "fraquezas": [],
+     "oportunidades": [],
+     "ameacas": []
+    },
+    "riscos": [],
+    "planoB": [
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 3 atendimentos por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     },
+     {
+      "texto": "Comece em casa ou a domicílio e só alugue o ponto quando a agenda lotar."
+     }
+    ],
+    "passos": [
+     "Definir o preço de cada atendimento olhando 3 concorrentes",
+     "Abrir MEI e montar o perfil no WhatsApp Business",
+     "Fazer 5 atendimentos com desconto em troca de indicação",
+     "Teste de 2 semanas: meta de clientes por dia"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Moradores do bairro e indicações"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Atendimento próximo, preço justo e confiança"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "WhatsApp, Instagram e indicação"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Contato direto e atendimento pós-venda"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 60 por atendimento"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Habilidade da pessoa e ferramentas"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Produzir ou atender e divulgar"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Fornecedores e negócios vizinhos"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "20% em cada venda; R$ 2.600 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 79,
+    "label": "Vinga, com boas chances",
+    "partial": true,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": null
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": null
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 79
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": null
+     }
+    ],
+    "reason": "As contas ficam apertadas: você precisa de 3,3 atendimentos por dia para pagar tudo e a sua retirada.",
+    "action": "Teste o preço: pergunte a 10 pessoas quanto pagariam e quantas vezes por mês viriam."
+   }
+  },
+  {
+   "nome": "alavancas ajustadas sem margem",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "",
+     "experience": "",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 30000,
+     "reserve": 12000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Barbearia",
+     "municipality": "Arapiraca",
+     "municipalityCode": "2700300",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": "barbearia_arapiraca",
+   "alavancas": {
+    "preco": 10,
+    "vendasDia": 8,
+    "diasMes": 24,
+    "custoVariavel": 100,
+    "fixos": 300,
+    "aluguel": 0,
+    "retirada": 1500,
+    "investimento": 3000,
+    "ajudantes": 0
+   },
+   "semPlano": false,
+   "plano": {
+    "negocio": "Barbearia",
+    "cidade": "Arapiraca",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": true,
+    "molde": {
+     "id": "barbearia",
+     "tipo": "agenda",
+     "unidade": "corte",
+     "unidadePlural": "cortes",
+     "ticket": 35,
+     "vendasDia": 9,
+     "capacidade": 10,
+     "diasMes": 24,
+     "custoVariavel": 10,
+     "podeEmCasa": true,
+     "investimento": {
+      "casa": 2500,
+      "ponto": 12000
+     },
+     "fixos": {
+      "casa": 200,
+      "ponto": 600
+     },
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Montar a cadeira e o kit (máquina, navalha, produtos)",
+      "Abrir MEI e perfil no Instagram com fotos de cortes",
+      "Cortar para 15 conhecidos com desconto em troca de indicação",
+      "Agenda por 2 semanas: medir horários vazios"
+     ],
+     "canvas": {
+      "clientes": "Homens do bairro que cortam a cada 2 a 4 semanas",
+      "proposta": "Corte com hora marcada, sem fila",
+      "canais": "Instagram, WhatsApp, indicação",
+      "relacionamento": "Plano mensal de cortes",
+      "recursos": "Cadeira, máquinas, espelho",
+      "atividades": "Atender, agendar, postar trabalhos",
+      "parcerias": "Distribuidor de produtos; academias"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 10,
+     "vendasDia": 8,
+     "diasMes": 24,
+     "custoVariavel": 100,
+     "fixos": 300,
+     "aluguel": 0,
+     "retirada": 1500,
+     "investimento": 3000,
+     "ajudantes": 0
+    },
+    "resumo": {
+     "paraComecar": 3900,
+     "capitalGiro": 900,
+     "vendasDiaParaRetirada": null,
+     "vendasDiaSemRetirada": null,
+     "sobraMes3": -300,
+     "fecha": false,
+     "folga": null,
+     "sobraDoDinheiro": 26100,
+     "mesesDeCasa": 15.24,
+     "retornoEmMeses": null
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 768,
+      "custoVariavel": 768,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 25200
+     },
+     {
+      "mes": 2,
+      "vendas": 1344,
+      "custoVariavel": 1344,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 23400
+     },
+     {
+      "mes": 3,
+      "vendas": 1920,
+      "custoVariavel": 1920,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 21600
+     },
+     {
+      "mes": 4,
+      "vendas": 1920,
+      "custoVariavel": 1920,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 19800
+     },
+     {
+      "mes": 5,
+      "vendas": 1920,
+      "custoVariavel": 1920,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 18000
+     },
+     {
+      "mes": 6,
+      "vendas": 1920,
+      "custoVariavel": 1920,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 16200
+     },
+     {
+      "mes": 7,
+      "vendas": 1920,
+      "custoVariavel": 1920,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 14400
+     },
+     {
+      "mes": 8,
+      "vendas": 1920,
+      "custoVariavel": 1920,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 12600
+     },
+     {
+      "mes": 9,
+      "vendas": 1920,
+      "custoVariavel": 1920,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 10800
+     },
+     {
+      "mes": 10,
+      "vendas": 1920,
+      "custoVariavel": 1920,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 9000
+     },
+     {
+      "mes": 11,
+      "vendas": 1920,
+      "custoVariavel": 1920,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 7200
+     },
+     {
+      "mes": 12,
+      "vendas": 1920,
+      "custoVariavel": 1920,
+      "fixos": 300,
+      "sobra": -300,
+      "retirada": 1500,
+      "resultado": -1800,
+      "caixa": 5400
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 1209.6,
+      "resultadoMes": -1800
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 1920,
+      "resultadoMes": -1800
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 2745.6000000000004,
+      "resultadoMes": -1800
+     }
+    ],
+    "mercado": {
+     "sinais": [
+      {
+       "titulo": "Concorrência",
+       "manchete": "1 para cada 350 moradores (706 ativos)",
+       "detalhe": "Parecido com a média de Alagoas.",
+       "comparacao": "Média de Alagoas: 1 para cada 430 moradores",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Espaço no mercado",
+       "manchete": "Tem 706; uma cidade parecida teria cerca de 465",
+       "detalhe": "Dentro do esperado para uma cidade desse tamanho e renda. Comparamos com cidades parecidas do Brasil todo.",
+       "comparacao": "Faixa normal para Arapiraca: de 225 a 746",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Sobrevivência",
+       "manchete": "83% seguem abertos após 2 anos",
+       "detalhe": "Faixa provável entre 81% e 85%. Base: 542 negócios abertos de 2019 a 2023.",
+       "comparacao": "Média de Alagoas: 83%",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      },
+      {
+       "titulo": "Movimento do setor",
+       "manchete": "319 abriram e 316 fecharam nos últimos 3 anos",
+       "detalhe": "Abre e fecha no mesmo ritmo do estado.",
+       "comparacao": "Alagoas: 3.848 abriram e 4.171 fecharam",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ],
+     "menosDisputadas": [
+      "Coruripe",
+      "Palmeira dos Índios",
+      "União dos Palmares"
+     ],
+     "bairrosMenosDisputados": [],
+     "limitacoes": [
+      "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+      "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+      "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+      "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+      "O CNAE 9602-5/01 junta barbearias, salões, manicure e pedicure. A contagem inclui todos.",
+      "Classificação de atividade (CNAE) em validação."
+     ]
+    },
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Começa em casa: custo fixo baixo e risco menor"
+      }
+     ],
+     "fraquezas": [
+      {
+       "texto": "Precisa de — cortes por dia e espera 8"
+      }
+     ],
+     "oportunidades": [],
+     "ameacas": []
+    },
+    "riscos": [
+     {
+      "texto": "O movimento que você espera não paga a sua retirada (8 de — cortes/dia)."
+     },
+     {
+      "texto": "Concorrência: 1 para cada 350 moradores (706 ativos).",
+      "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 4 cortes por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     }
+    ],
+    "passos": [
+     "Montar a cadeira e o kit (máquina, navalha, produtos)",
+     "Abrir MEI e perfil no Instagram com fotos de cortes",
+     "Cortar para 15 conhecidos com desconto em troca de indicação",
+     "Agenda por 2 semanas: medir horários vazios"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Homens do bairro que cortam a cada 2 a 4 semanas"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Corte com hora marcada, sem fila"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "Instagram, WhatsApp, indicação"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Plano mensal de cortes"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 10 por corte"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Cadeira, máquinas, espelho"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Atender, agendar, postar trabalhos"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Distribuidor de produtos; academias"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "100% em cada venda; R$ 300 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 55,
+    "label": "Vinga, com atenção",
+    "partial": false,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": 41
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": 86
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 44
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": null
+     }
+    ],
+    "reason": "O mercado de barbearia em Arapiraca está mais disputado do que o normal.",
+    "action": "Visite 3 concorrentes e anote preço, fila e o que falta neles. Seu diferencial nasce daí."
+   }
+  },
+  {
+   "nome": "barbearia respondeu preco",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "Já abri e quero melhorar",
+     "experience": "Sim, mais de 2 anos",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 80000,
+     "reserve": 40000,
+     "personalMonthly": 4000,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Barbearia",
+     "municipality": "Arapiraca",
+     "municipalityCode": "2700300",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 1,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 40,
+     "customersPerDay": 25,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": "barbearia_arapiraca",
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Barbearia",
+    "cidade": "Arapiraca",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": false,
+    "molde": {
+     "id": "barbearia",
+     "tipo": "agenda",
+     "unidade": "corte",
+     "unidadePlural": "cortes",
+     "ticket": 35,
+     "vendasDia": 9,
+     "capacidade": 10,
+     "diasMes": 24,
+     "custoVariavel": 10,
+     "podeEmCasa": true,
+     "investimento": {
+      "casa": 2500,
+      "ponto": 12000
+     },
+     "fixos": {
+      "casa": 200,
+      "ponto": 600
+     },
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Montar a cadeira e o kit (máquina, navalha, produtos)",
+      "Abrir MEI e perfil no Instagram com fotos de cortes",
+      "Cortar para 15 conhecidos com desconto em troca de indicação",
+      "Agenda por 2 semanas: medir horários vazios"
+     ],
+     "canvas": {
+      "clientes": "Homens do bairro que cortam a cada 2 a 4 semanas",
+      "proposta": "Corte com hora marcada, sem fila",
+      "canais": "Instagram, WhatsApp, indicação",
+      "relacionamento": "Plano mensal de cortes",
+      "recursos": "Cadeira, máquinas, espelho",
+      "atividades": "Atender, agendar, postar trabalhos",
+      "parcerias": "Distribuidor de produtos; academias"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 40,
+     "vendasDia": 25,
+     "diasMes": 26,
+     "custoVariavel": 10,
+     "fixos": 600,
+     "aluguel": 1800,
+     "retirada": 1500,
+     "investimento": 12000,
+     "ajudantes": 2
+    },
+    "resumo": {
+     "paraComecar": 31200,
+     "capitalGiro": 19200,
+     "vendasDiaParaRetirada": 8.44017094017094,
+     "vendasDiaSemRetirada": 6.837606837606837,
+     "sobraMes3": 17000,
+     "fecha": true,
+     "folga": 16.55982905982906,
+     "sobraDoDinheiro": 48800,
+     "mesesDeCasa": 22.2,
+     "retornoEmMeses": 3
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 10400,
+      "custoVariavel": 1040,
+      "fixos": 6400,
+      "sobra": 2960,
+      "retirada": 1500,
+      "resultado": 1460,
+      "caixa": 69460
+     },
+     {
+      "mes": 2,
+      "vendas": 18200,
+      "custoVariavel": 1820,
+      "fixos": 6400,
+      "sobra": 9980,
+      "retirada": 1500,
+      "resultado": 8480,
+      "caixa": 77940
+     },
+     {
+      "mes": 3,
+      "vendas": 26000,
+      "custoVariavel": 2600,
+      "fixos": 6400,
+      "sobra": 17000,
+      "retirada": 1500,
+      "resultado": 15500,
+      "caixa": 93440
+     },
+     {
+      "mes": 4,
+      "vendas": 26000,
+      "custoVariavel": 2600,
+      "fixos": 6400,
+      "sobra": 17000,
+      "retirada": 1500,
+      "resultado": 15500,
+      "caixa": 108940
+     },
+     {
+      "mes": 5,
+      "vendas": 26000,
+      "custoVariavel": 2600,
+      "fixos": 6400,
+      "sobra": 17000,
+      "retirada": 1500,
+      "resultado": 15500,
+      "caixa": 124440
+     },
+     {
+      "mes": 6,
+      "vendas": 26000,
+      "custoVariavel": 2600,
+      "fixos": 6400,
+      "sobra": 17000,
+      "retirada": 1500,
+      "resultado": 15500,
+      "caixa": 139940
+     },
+     {
+      "mes": 7,
+      "vendas": 26000,
+      "custoVariavel": 2600,
+      "fixos": 6400,
+      "sobra": 17000,
+      "retirada": 1500,
+      "resultado": 15500,
+      "caixa": 155440
+     },
+     {
+      "mes": 8,
+      "vendas": 26000,
+      "custoVariavel": 2600,
+      "fixos": 6400,
+      "sobra": 17000,
+      "retirada": 1500,
+      "resultado": 15500,
+      "caixa": 170940
+     },
+     {
+      "mes": 9,
+      "vendas": 26000,
+      "custoVariavel": 2600,
+      "fixos": 6400,
+      "sobra": 17000,
+      "retirada": 1500,
+      "resultado": 15500,
+      "caixa": 186440
+     },
+     {
+      "mes": 10,
+      "vendas": 26000,
+      "custoVariavel": 2600,
+      "fixos": 6400,
+      "sobra": 17000,
+      "retirada": 1500,
+      "resultado": 15500,
+      "caixa": 201940
+     },
+     {
+      "mes": 11,
+      "vendas": 26000,
+      "custoVariavel": 2600,
+      "fixos": 6400,
+      "sobra": 17000,
+      "retirada": 1500,
+      "resultado": 15500,
+      "caixa": 217440
+     },
+     {
+      "mes": 12,
+      "vendas": 26000,
+      "custoVariavel": 2600,
+      "fixos": 6400,
+      "sobra": 17000,
+      "retirada": 1500,
+      "resultado": 15500,
+      "caixa": 232940
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 16380,
+      "resultadoMes": 6842
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 26000,
+      "resultadoMes": 15500
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 37180,
+      "resultadoMes": 25562
+     }
+    ],
+    "mercado": {
+     "sinais": [
+      {
+       "titulo": "Concorrência",
+       "manchete": "1 para cada 350 moradores (706 ativos)",
+       "detalhe": "Parecido com a média de Alagoas.",
+       "comparacao": "Média de Alagoas: 1 para cada 430 moradores",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Espaço no mercado",
+       "manchete": "Tem 706; uma cidade parecida teria cerca de 465",
+       "detalhe": "Dentro do esperado para uma cidade desse tamanho e renda. Comparamos com cidades parecidas do Brasil todo.",
+       "comparacao": "Faixa normal para Arapiraca: de 225 a 746",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Sobrevivência",
+       "manchete": "83% seguem abertos após 2 anos",
+       "detalhe": "Faixa provável entre 81% e 85%. Base: 542 negócios abertos de 2019 a 2023.",
+       "comparacao": "Média de Alagoas: 83%",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      },
+      {
+       "titulo": "Movimento do setor",
+       "manchete": "319 abriram e 316 fecharam nos últimos 3 anos",
+       "detalhe": "Abre e fecha no mesmo ritmo do estado.",
+       "comparacao": "Alagoas: 3.848 abriram e 4.171 fecharam",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ],
+     "menosDisputadas": [
+      "Coruripe",
+      "Palmeira dos Índios",
+      "União dos Palmares"
+     ],
+     "bairrosMenosDisputados": [],
+     "limitacoes": [
+      "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+      "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+      "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+      "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+      "O CNAE 9602-5/01 junta barbearias, salões, manicure e pedicure. A contagem inclui todos.",
+      "Classificação de atividade (CNAE) em validação."
+     ]
+    },
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Experiência de mais de 2 anos no ramo"
+      },
+      {
+       "texto": "Folga de 16,6 cortes por dia acima do necessário"
+      }
+     ],
+     "fraquezas": [],
+     "oportunidades": [
+      {
+       "texto": "Cidades de AL com menos concorrência para o ramo: Coruripe, Palmeira dos Índios, União dos Palmares",
+       "fonte": "Receita Federal (CNPJ) e IBGE"
+      }
+     ],
+     "ameacas": []
+    },
+    "riscos": [
+     {
+      "texto": "Concorrência: 1 para cada 350 moradores (706 ativos).",
+      "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 13 cortes por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     },
+     {
+      "texto": "Se a cidade estiver disputada, compare com cidades do estado com menos concorrência: Coruripe ou Palmeira dos Índios."
+     },
+     {
+      "texto": "Comece em casa ou a domicílio e só alugue o ponto quando a agenda lotar."
+     }
+    ],
+    "passos": [
+     "Montar a cadeira e o kit (máquina, navalha, produtos)",
+     "Abrir MEI e perfil no Instagram com fotos de cortes",
+     "Cortar para 15 conhecidos com desconto em troca de indicação",
+     "Agenda por 2 semanas: medir horários vazios"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Homens do bairro que cortam a cada 2 a 4 semanas"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Corte com hora marcada, sem fila"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "Instagram, WhatsApp, indicação"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Plano mensal de cortes"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 40 por corte"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Cadeira, máquinas, espelho"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Atender, agendar, postar trabalhos"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Distribuidor de produtos; academias"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "10% em cada venda; R$ 6.400 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 77,
+    "label": "Vinga, com boas chances",
+    "partial": false,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": 41
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": 86
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 100
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": 90
+     }
+    ],
+    "reason": "O mercado de barbearia em Arapiraca está mais disputado do que o normal.",
+    "action": "Visite 3 concorrentes e anote preço, fila e o que falta neles. Seu diferencial nasce daí."
+   }
+  },
+  {
+   "nome": "mercado parcial",
+   "data": {
+    "profile": {
+     "name": "",
+     "whatsapp": "",
+     "email": "",
+     "motivation": "",
+     "stage": "",
+     "experience": "Sim, um pouco",
+     "verified": false,
+     "status": "",
+     "ageRange": "",
+     "homeCity": "",
+     "investable": 30000,
+     "reserve": 12000,
+     "personalMonthly": 2500,
+     "openingWhen": "Em até 6 meses",
+     "marketingConsent": false,
+     "termsAccepted": false
+    },
+    "idea": {
+     "category": "",
+     "activity": "Oficina mecânica",
+     "municipality": "Maceió",
+     "municipalityCode": "2704302",
+     "municipalityUf": "AL",
+     "propertyFound": "Ainda não",
+     "equipment": "Ainda não",
+     "team": "Vou trabalhar sozinho",
+     "keepJob": "Quero manter meu emprego",
+     "outsideState": ""
+    },
+    "finance": {
+     "initialInvestment": 30000,
+     "rent": 1800,
+     "energy": 350,
+     "water": 120,
+     "internet": 100,
+     "employees": 0,
+     "ownerPay": 1500,
+     "variableCostPercent": 30,
+     "averageTicket": 45,
+     "customersPerDay": 12,
+     "operatingDays": 26
+    },
+    "completedMissions": [],
+    "salesTests": [],
+    "mentorshipRequests": [],
+    "privacyRequests": []
+   },
+   "insights": "oficina_sem_nota",
+   "alavancas": null,
+   "semPlano": false,
+   "plano": {
+    "negocio": "Oficina mecânica",
+    "cidade": "Maceió",
+    "uf": "AL",
+    "bairro": "",
+    "emCasa": false,
+    "molde": {
+     "id": "oficina",
+     "tipo": "agenda",
+     "unidade": "serviço",
+     "unidadePlural": "serviços",
+     "ticket": 180,
+     "vendasDia": 3,
+     "capacidade": 3,
+     "diasMes": 24,
+     "custoVariavel": 45,
+     "podeEmCasa": true,
+     "investimento": {
+      "casa": 6000,
+      "ponto": 25000
+     },
+     "fixos": {
+      "casa": 300,
+      "ponto": 1200
+     },
+     "rampa": [
+      0.4,
+      0.7,
+      1
+     ],
+     "passos": [
+      "Escolher os serviços rápidos (óleo, freio, revisão)",
+      "Ferramentas mínimas e ponto de descarte de óleo",
+      "Oferecer revisão a motoristas de aplicativo",
+      "2 semanas de agenda: medir serviços e retorno"
+     ],
+     "canvas": {
+      "clientes": "Motoristas e motoboys que dependem do veículo",
+      "proposta": "Serviço rápido, preço claro, peça mostrada",
+      "canais": "WhatsApp, indicação, autopeças",
+      "relacionamento": "Lembrete de revisão",
+      "recursos": "Ferramentas, elevador ou macaco, espaço",
+      "atividades": "Diagnosticar, consertar, comprar peças",
+      "parcerias": "Autopeças; pontos de táxi e mototáxi"
+     },
+     "calibrado": false
+    },
+    "alavancas": {
+     "preco": 180,
+     "vendasDia": 3,
+     "diasMes": 26,
+     "custoVariavel": 45,
+     "fixos": 1200,
+     "aluguel": 1800,
+     "retirada": 1500,
+     "investimento": 25000,
+     "ajudantes": 0
+    },
+    "resumo": {
+     "paraComecar": 34000,
+     "capitalGiro": 9000,
+     "vendasDiaParaRetirada": 1.748251748251748,
+     "vendasDiaSemRetirada": 1.1655011655011653,
+     "sobraMes3": 4722,
+     "fecha": true,
+     "folga": 1.251748251748252,
+     "sobraDoDinheiro": -4000,
+     "mesesDeCasa": 4.8,
+     "retornoEmMeses": 10
+    },
+    "meses": [
+     {
+      "mes": 1,
+      "vendas": 5616,
+      "custoVariavel": 2527.2,
+      "fixos": 3000,
+      "sobra": 88.80000000000018,
+      "retirada": 1500,
+      "resultado": -1411.1999999999998,
+      "caixa": 3588.8
+     },
+     {
+      "mes": 2,
+      "vendas": 9828,
+      "custoVariavel": 4422.6,
+      "fixos": 3000,
+      "sobra": 2405.3999999999996,
+      "retirada": 1500,
+      "resultado": 905.3999999999996,
+      "caixa": 4494.2
+     },
+     {
+      "mes": 3,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 7716.2
+     },
+     {
+      "mes": 4,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 10938.2
+     },
+     {
+      "mes": 5,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 14160.2
+     },
+     {
+      "mes": 6,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 17382.2
+     },
+     {
+      "mes": 7,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 20604.2
+     },
+     {
+      "mes": 8,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 23826.2
+     },
+     {
+      "mes": 9,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 27048.2
+     },
+     {
+      "mes": 10,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 30270.2
+     },
+     {
+      "mes": 11,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 33492.2
+     },
+     {
+      "mes": 12,
+      "vendas": 14040,
+      "custoVariavel": 6318,
+      "fixos": 3000,
+      "sobra": 4722,
+      "retirada": 1500,
+      "resultado": 3222,
+      "caixa": 36714.2
+     }
+    ],
+    "cenarios": [
+     {
+      "id": "pessimista",
+      "nome": "Se vender menos",
+      "vendasMes": 8845.199999999999,
+      "resultadoMes": 364.8599999999997
+     },
+     {
+      "id": "provavel",
+      "nome": "Mais provável",
+      "vendasMes": 14040,
+      "resultadoMes": 3222.000000000001
+     },
+     {
+      "id": "otimista",
+      "nome": "Se vender mais",
+      "vendasMes": 20077.200000000004,
+      "resultadoMes": 6542.460000000003
+     }
+    ],
+    "mercado": {
+     "sinais": [
+      {
+       "titulo": "Concorrência",
+       "manchete": "1 para cada 1.250 moradores (790 ativos)",
+       "detalhe": "Mais concorrentes por morador que a média de Alagoas.",
+       "comparacao": "Média de Alagoas: 1 para cada 1.850 moradores",
+       "tom": "atencao",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Espaço no mercado",
+       "manchete": "Tem 790; uma cidade parecida teria cerca de 678",
+       "detalhe": "Dentro do esperado para uma cidade desse tamanho e renda. Comparamos com cidades parecidas do Brasil todo.",
+       "comparacao": "Faixa normal para Maceió: de 316 a 1.103",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada); IBGE/SIDRA, tabela 5938 (PIB dos municípios) — referência 2026-10-11"
+      },
+      {
+       "titulo": "Sobrevivência",
+       "manchete": "82% seguem abertos após 2 anos",
+       "detalhe": "Faixa provável entre 80% e 84%. Base: 522 negócios abertos de 2019 a 2023.",
+       "comparacao": "Média de Alagoas: 83%",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      },
+      {
+       "titulo": "Movimento do setor",
+       "manchete": "416 abriram e 343 fecharam nos últimos 3 anos",
+       "detalhe": "Abre e fecha no mesmo ritmo do estado.",
+       "comparacao": "Alagoas: 927 abriram e 691 fecharam",
+       "tom": "neutro",
+       "fonte": "Receita Federal, dados abertos do CNPJ — referência 2026-10-11"
+      }
+     ],
+     "menosDisputadas": [],
+     "bairrosMenosDisputados": [],
+     "limitacoes": [
+      "Conta só empresas com CNPJ e com essa atividade como principal; negócios informais não aparecem, então a concorrência real costuma ser maior.",
+      "CNPJ baixado ou inapto nem sempre é falência: pode ser mudança de ramo, de cidade ou de tipo de empresa.",
+      "Algumas empresas se registram com a atividade errada; os números podem incluir ou deixar de fora negócios parecidos.",
+      "Os números descrevem o passado do setor. Não são causa nem previsão do seu resultado.",
+      "Classificação de atividade (CNAE) em validação."
+     ]
+    },
+    "swot": {
+     "forcas": [
+      {
+       "texto": "Já tem alguma experiência no ramo"
+      },
+      {
+       "texto": "Folga de 1,3 serviços por dia acima do necessário"
+      }
+     ],
+     "fraquezas": [
+      {
+       "texto": "Faltam R$ 4.000 para abrir e aguentar 3 meses"
+      }
+     ],
+     "oportunidades": [],
+     "ameacas": [
+      {
+       "texto": "Concorrência: 1 para cada 1.250 moradores (790 ativos)",
+       "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+      }
+     ]
+    },
+    "riscos": [
+     {
+      "texto": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 4.000."
+     },
+     {
+      "texto": "Concorrência: 1 para cada 1.250 moradores (790 ativos).",
+      "fonte": "Receita Federal, dados abertos do CNPJ; IBGE/SIDRA, tabela 6579 (população estimada) — referência 2026-10-11"
+     }
+    ],
+    "planoB": [
+     {
+      "texto": "Com R$ 30.000, comece em casa ou por entrega: R$ 6.900 para abrir e aguentar 3 meses. Alugue o ponto quando passar de 2,5 serviços por dia."
+     },
+     {
+      "texto": "Teste de 2 semanas: se vier menos de 2 serviços por dia, mude uma coisa só (preço, público ou bairro) e teste de novo."
+     }
+    ],
+    "passos": [
+     "Escolher os serviços rápidos (óleo, freio, revisão)",
+     "Ferramentas mínimas e ponto de descarte de óleo",
+     "Oferecer revisão a motoristas de aplicativo",
+     "2 semanas de agenda: medir serviços e retorno"
+    ],
+    "canvas": [
+     {
+      "bloco": "Clientes",
+      "texto": "Motoristas e motoboys que dependem do veículo"
+     },
+     {
+      "bloco": "Proposta de valor",
+      "texto": "Serviço rápido, preço claro, peça mostrada"
+     },
+     {
+      "bloco": "Canais",
+      "texto": "WhatsApp, indicação, autopeças"
+     },
+     {
+      "bloco": "Relacionamento",
+      "texto": "Lembrete de revisão"
+     },
+     {
+      "bloco": "Receita",
+      "texto": "R$ 180 por serviço"
+     },
+     {
+      "bloco": "Recursos",
+      "texto": "Ferramentas, elevador ou macaco, espaço"
+     },
+     {
+      "bloco": "Atividades",
+      "texto": "Diagnosticar, consertar, comprar peças"
+     },
+     {
+      "bloco": "Parcerias",
+      "texto": "Autopeças; pontos de táxi e mototáxi"
+     },
+     {
+      "bloco": "Custos",
+      "texto": "45% em cada venda; R$ 3.000 fixos por mês"
+     }
+    ]
+   },
+   "indice": {
+    "score": 67,
+    "label": "Vinga, com atenção",
+    "partial": true,
+    "parts": [
+     {
+      "id": "mercado",
+      "title": "Mercado",
+      "score": null
+     },
+     {
+      "id": "sobrevivencia",
+      "title": "Sobrevivência",
+      "score": 55
+     },
+     {
+      "id": "bolso",
+      "title": "Bolso",
+      "score": 83
+     },
+     {
+      "id": "preparo",
+      "title": "Preparo",
+      "score": 56
+     }
+    ],
+    "reason": "O dinheiro não cobre abrir e aguentar 3 meses: faltam R$ 4.000.",
+    "action": "Com R$ 30.000, comece em casa ou por entrega: R$ 6.900 para abrir e aguentar 3 meses. Alugue o ponto quando passar de 2,5 serviços por dia."
+   }
+  }
+ ]
+}

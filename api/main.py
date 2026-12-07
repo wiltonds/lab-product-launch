@@ -8,6 +8,7 @@ Rotas:
     GET /v1/atividades
     GET /v1/municipios?busca=<nome>          busca de cidade em todo o Brasil
     GET /v1/insights?municipio=<código IBGE>&atividade=<id do app>
+    POST/GET /v1/analises ...                 análises guardadas no banco (api/analises.py)
 
 Contrato de resposta: shared/insights.ts do app (MunicipalInsights).
 Sem data/publicado/, responde 503: a API nunca serve dados de demonstração como reais.
@@ -45,7 +46,7 @@ ATIVIDADES = json.loads((Path(__file__).parent / "atividades.json").read_text(en
 IDEIAS = json.loads((Path(__file__).parent / "ideias.json").read_text(encoding="utf-8"))["ideias"]
 PALAVRAS_VAZIAS = {"DE", "DO", "DA", "DOS", "DAS", "E", "NO", "NA", "NOS", "NAS", "COM", "PARA", "PRA", "MEU", "MINHA", "UM", "UMA",
                    "ABRIR", "VENDER", "VENDA", "QUERO", "NEGOCIO", "EM", "A", "O", "AS", "OS", "CASA", "BAIRRO", "SERVICO", "SERVICOS"}
-VERSAO = "0.5.0"
+VERSAO = "0.6.0"
 TABELAS = ("municipios", "ativos", "movimento", "sobrevivencia", "sobrevivencia_uf", "saturacao")
 # Só as colunas usadas: o plano gratuito do Render tem 512 MB de memória.
 from lab.compacto import COLUNAS, GRANDES  # noqa: E402
@@ -53,15 +54,26 @@ from lab.compacto import COLUNAS, GRANDES  # noqa: E402
 app = FastAPI(title="Vinga — API de dados", version=VERSAO)
 
 
+from api.banco import abrir_banco  # noqa: E402
+
+app.state.banco = abrir_banco()   # Postgres (Supabase) com DATABASE_URL; senão, memória
+
+
 @app.on_event("startup")
 def _aquecer() -> None:
-    """Carrega os agregados ao subir, numa thread só: a primeira pessoa não espera a leitura."""
+    """Carrega os agregados ao subir, numa thread só: a primeira pessoa não espera a leitura.
+    Depois sincroniza no banco o catálogo de atividades, a edição dos dados e a versão do motor."""
+    meta = None
     try:
-        dados()
+        meta = dados()["meta"]
     except HTTPException:
         pass
+    try:
+        app.state.banco.sincronizar(ATIVIDADES, meta)
+    except Exception as e:  # noqa: BLE001  banco fora do ar não derruba os dados públicos
+        print(f"[banco] sincronização falhou: {e}", file=sys.stderr)
 app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in os.environ.get("CORS_ORIGINS", "*").split(",") if o.strip()],
-                   allow_methods=["GET"], allow_headers=["*"])
+                   allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
 @lru_cache(maxsize=1)
@@ -503,9 +515,10 @@ def health():
         d = dados()
         m = d["meta"]
         return {"status": "ok", "versao": VERSAO, "cobertura": m.get("cobertura"), "edicao": m["edicao"],
-                "data_referencia": m["data_referencia"], "municipios": m.get("municipios_com_cnpj")}
+                "data_referencia": m["data_referencia"], "municipios": m.get("municipios_com_cnpj"),
+                "persistencia": app.state.banco.tipo}
     except HTTPException as e:
-        return {"status": "sem_dados", "detalhe": e.detail}
+        return {"status": "sem_dados", "detalhe": e.detail, "persistencia": app.state.banco.tipo}
 
 
 @app.get("/v1/atividades")
@@ -652,3 +665,8 @@ def insights(municipio: str = Query(..., min_length=7, max_length=7), atividade:
             "marketScore": notas_de_mercado(d, ativ, mun),
             "opportunities": oportunidades(d, ativ, mun),
             "limitations": limitacoes}
+
+
+from api.analises import router as _analises  # noqa: E402  (no fim: o router usa funções deste módulo)
+
+app.include_router(_analises)
