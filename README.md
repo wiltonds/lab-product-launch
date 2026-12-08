@@ -57,6 +57,26 @@ data/publicado/ ──► api/ (FastAPI) ──► webapp/ (Expo, versão web)
   Sem `data/publicado/`, a API responde 503 e nunca serve dados de demonstração.
 - `api/atividades.json`: atividade do app → CNAE. **Falta validar** na lista CONCLA (`"validado": false`).
 
+### Análises guardadas (backend)
+
+`POST /v1/analises` recebe as respostas da pessoa (no formato que o app já guarda, o `AppData`), roda o ciclo
+inteiro na API e grava entrada, resultado e versões no Supabase (Postgres):
+
+```
+entender a ideia → dados do mercado (/v1/insights) → contas (lab/plano.py) → Índice Vinga (lab/decisao.py) → guardar
+```
+
+- **Uma regra só:** o plano e o Índice Vinga, que antes só existiam no app (`webapp/shared/plano.ts`, `indice.ts`),
+  agora também rodam na API em Python. `tests/test_decisao.py` prova que os dois dão o mesmo resultado em 14 cenários
+  (gerados por `webapp/scripts/paridade.ts`). Até o app passar a chamar a API, mudança de regra vale nos dois lados.
+- **Versões:** cada análise guarda a edição dos dados, a versão do motor (pesos em `versoes_motor`) e a da API.
+  Reabrir (`GET /v1/analises/{id}`) mostra exatamente o que foi mostrado no dia.
+- **Quem vê o quê:** anônimo pela `X-Vinga-Sessao` (id aleatório de 32+ caracteres, `crypto.randomUUID()`), logado
+  pelo token do Supabase Auth. Nome, WhatsApp e e-mail são descartados antes de gravar.
+- **Banco:** rode `webapp/supabase/analises.sql` no SQL Editor do Supabase e configure `DATABASE_URL`,
+  `SUPABASE_URL` e `SUPABASE_ANON_KEY` na API. Sem `DATABASE_URL`, a API guarda em memória (o `/health` avisa).
+- **Testes no Postgres:** `TEST_DATABASE_URL=postgresql://... pytest -q` testa também a migration, a transação e o RLS.
+
 Rodar localmente:
 
 ```bash
