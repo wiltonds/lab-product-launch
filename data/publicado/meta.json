@@ -1,9 +1,9 @@
 {
   "formato": 2,
   "cobertura": "BR",
-  "edicao": "2026-10",
-  "data_referencia": "2026-10-11",
-  "gerado_em": "2026-11-14",
+  "edicao": "2026-11",
+  "data_referencia": "2026-11-15",
+  "gerado_em": "2026-12-08",
   "versao": "0.5.0",
   "coortes_sobrevivencia": [
     2019,
@@ -11,27 +11,27 @@
   ],
   "municipios": 5571,
   "municipios_com_cnpj": 5571,
-  "modelos_saturacao": 1008,
-  "bairros": 146892,
+  "modelos_saturacao": 1013,
+  "bairros": 147405,
   "validacao": {
     "sobrevivencia": {
-      "negocios_no_teste": 3980468,
-      "celulas": 530751,
+      "negocios_no_teste": 3980563,
+      "celulas": 530954,
       "logloss": {
-        "cidade_sozinha": 0.6349767728954232,
-        "uf": 0.5571645196116907,
-        "bayes_empirico": 0.5570317298172314
+        "cidade_sozinha": 0.6350426297346422,
+        "uf": 0.5571906927184834,
+        "bayes_empirico": 0.5570614008390108
       },
       "erro_pp": {
-        "cidade_sozinha": 7.6052359560395955,
-        "uf": 7.394004743560768,
-        "bayes_empirico": 7.423864160361582
+        "cidade_sozinha": 7.621363360540213,
+        "uf": 7.409510824735427,
+        "bayes_empirico": 7.439705979264845
       }
     },
     "espaco_no_mercado": {
       "cnaes_testados": 40,
-      "erro_log_modelo": 0.4957679033326372,
-      "erro_log_proporcional": 1.042253837725268,
+      "erro_log_modelo": 0.49439489112337065,
+      "erro_log_proporcional": 1.0368427152085071,
       "cnaes_em_que_o_modelo_ganha": 40
     }
   },
